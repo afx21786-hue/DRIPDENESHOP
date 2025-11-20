@@ -1,0 +1,258 @@
+PROMPT START
+
+Build a fully functional modern e-commerce web app called DripDen.
+The website must be ultra-GenZ aesthetic, smooth, minimal, and high-performance.
+Use a React + Next.js frontend, Firebase for authentication, database, storage, and hosting, and a lightweight backend using Firebase Cloud Functions for server logic.
+
+🎨 BRAND + THEME
+
+Hyper-modern, Gen-Z aesthetic
+
+Vibrant neons, gradients, glassmorphism, micro-animations
+
+Rounded cards, smooth transitions (Tailwind + Framer Motion)
+
+Bold typography; minimal UI clutter
+
+DripDen vibe = “Streetwear + Digital Lounge + Discovery”
+
+🛍️ CORE CONCEPT
+
+Instead of showing products directly, DripDen displays “Shop Cards.”
+Each shop card is a profile for a local fashion store.
+Inside each shop card → user can browse all the products of that store.
+
+🔐 AUTHENTICATION
+
+Use Firebase Auth with:
+
+Email + password
+
+Google Sign-in
+
+Optional shop-owner onboarding flow
+
+During signup, user chooses:
+
+“User / Buyer”
+
+“Shop Owner”
+
+Only shop owners can link to the partner platform “Den” for adding products (we will build Den later). For now, include placeholder UI + API endpoints.
+
+🗃️ DATABASE STRUCTURE (Firestore)
+
+Collections
+
+shops
+
+shopId
+
+shopName
+
+shopAddress
+
+shopOwnerUid
+
+shopLogoURL
+
+shopBannerURL
+
+shopBio
+
+createdAt
+
+rating / reviews (later)
+
+products
+
+productId
+
+shopId
+
+productName
+
+productImages
+
+price
+
+sizes
+
+colors
+
+category
+
+stock
+
+createdAt
+
+orders
+
+orderId
+
+buyerUid
+
+items: [{ productId, qty, price, shopId }]
+
+orderTotal
+
+paymentStatus
+
+orderStatus
+
+createdAt
+
+users
+
+uid
+
+name
+
+email
+
+role: user/shopowner
+
+savedShops
+
+cart
+
+🖥️ FRONTEND PAGES
+
+Build all necessary pages:
+
+1. Homepage
+
+Trending shops carousel
+
+Featured shops grid
+
+Aesthetic hero section with tagline:
+“Your Drip, Your Den. Discover Local Heat.”
+
+Search bar (shops + categories)
+
+2. Shop Directory Page
+
+Grid of Shop Cards
+
+Filters: category, rating, distance (optional)
+
+3. Shop Page
+
+Shop banner + logo
+
+Shop bio, location
+
+Product grid
+
+Add-to-cart functionality
+
+4. Product Page
+
+Product images gallery
+
+Sizes, colors, variants
+
+Reviews (placeholder for now)
+
+Add to cart
+
+5. Cart Page
+
+Products grouped by shop
+
+Delivery options
+
+Checkout
+
+6. Checkout Page
+
+Firebase Cloud Function mock checkout
+
+Store order in Firestore
+
+7. User Dashboard
+
+Orders
+
+Saved shops
+
+8. Shop Owner Dashboard
+
+Inside DripDen (not Den yet):
+
+Shop profile settings
+
+View products (read-only)
+
+Button: “Open Den to manage products”
+
+Orders received
+
+Analytics (placeholder)
+
+🛠️ SERVER / BACKEND (Cloud Functions)
+
+Implement:
+
+1. processOrder(orderData)
+
+Validate stock
+
+Create order in Firestore
+
+Reduce stock
+
+Send notification to shop owner
+
+2. syncShopWithDen(shopId)
+
+Placeholder API call to Den
+
+Return status
+
+3. generateShopSlug()
+
+Create SEO-friendly shop URLs
+
+🌟 ADDITIONAL ENHANCEMENTS
+
+Add dark/light mode toggle
+
+Infinite scrolling for shops
+
+Live product stock updates
+
+“Shop Stories” like IG stories for promotions
+
+Featured local creator collabs
+
+Quick-shop QR for local stores
+
+3D product viewer (optional)
+
+🚀 OUTPUT REQUIREMENTS
+
+Generate:
+
+Full Next.js project structure
+
+Working Firebase integration (auth + Firestore + storage + functions)
+
+All pages listed above
+
+Modern animated UI using Tailwind + Framer Motion
+
+Responsive design for mobile
+
+Dummy seed data for shops/products
+
+Aesthetically pleasing components
+
+Reusable card components
+
+Cloud Functions template
+
+The final result must be a fully runnable, clean-coded, smooth, Gen-Z themed e-commerce web platform called DripDen with a shop-based exploration model.
+
+PROMPT END
