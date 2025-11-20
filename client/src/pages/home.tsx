@@ -54,7 +54,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto font-light">
-              Discover local heat. Shop exclusive drops from underground boutiques directly from the source.
+              BE THE DRIP
             </p>
           </motion.div>
 
