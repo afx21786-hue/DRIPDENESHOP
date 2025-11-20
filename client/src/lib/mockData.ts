@@ -1,4 +1,12 @@
 import { Shop, Product, User } from "./types";
+import techwearBanner from "@assets/generated_images/futuristic_techwear_shop_banner.png";
+import techwearLogo from "@assets/generated_images/techwear_shop_logo.png";
+import y2kBanner from "@assets/generated_images/y2k_pop_shop_banner.png";
+import y2kLogo from "@assets/generated_images/y2k_pop_shop_logo.png";
+import gothBanner from "@assets/generated_images/goth_ninja_shop_banner.png";
+import gothLogo from "@assets/generated_images/goth_ninja_shop_logo.png";
+import digitalBanner from "@assets/generated_images/digital_art_shop_banner.png";
+import digitalLogo from "@assets/generated_images/digital_art_shop_logo.png";
 
 export const MOCK_SHOPS: Shop[] = [
   {
@@ -34,7 +42,7 @@ export const MOCK_SHOPS: Shop[] = [
     rating: 4.9,
     category: "Vintage",
   },
-    {
+  {
     id: "shop-4",
     name: "Cyber Skate",
     description: "Decks, wheels, and hardware for the concrete jungle.",
@@ -44,6 +52,50 @@ export const MOCK_SHOPS: Shop[] = [
     bannerUrl: "https://images.unsplash.com/photo-1547447901-8e8e3f411443?auto=format&fit=crop&w=1200&h=400",
     rating: 4.7,
     category: "Skate",
+  },
+  {
+    id: "shop-5",
+    name: "Protocol_7",
+    description: "High-performance technical apparel for urban exploration.",
+    address: "Sector 7, Industrial Zone",
+    ownerId: "owner-5",
+    logoUrl: techwearLogo,
+    bannerUrl: techwearBanner,
+    rating: 4.9,
+    category: "Techwear",
+  },
+  {
+    id: "shop-6",
+    name: "Y2K CANDY",
+    description: "Nostalgic pop culture fashion and glossy accessories.",
+    address: "1999 Mall, Food Court",
+    ownerId: "owner-6",
+    logoUrl: y2kLogo,
+    bannerUrl: y2kBanner,
+    rating: 4.6,
+    category: "Pop",
+  },
+  {
+    id: "shop-7",
+    name: "SHADOW OPS",
+    description: "Avant-garde darkwear and artisanal pieces.",
+    address: "Underground Level 3",
+    ownerId: "owner-7",
+    logoUrl: gothLogo,
+    bannerUrl: gothBanner,
+    rating: 4.8,
+    category: "Darkwear",
+  },
+  {
+    id: "shop-8",
+    name: "RGB Gallery",
+    description: "Wearable digital art and projection-ready fabrics.",
+    address: "The Metaverse, Server 1",
+    ownerId: "owner-8",
+    logoUrl: digitalLogo,
+    bannerUrl: digitalBanner,
+    rating: 5.0,
+    category: "Digital",
   },
 ];
 
@@ -81,7 +133,7 @@ export const MOCK_PRODUCTS: Product[] = [
     category: "Hoodies",
     description: "Heavyweight cotton hoodie with dropped shoulders and minimal branding.",
   },
-    {
+  {
     id: "prod-4",
     shopId: "shop-3",
     name: "90s Windbreaker",
@@ -91,6 +143,28 @@ export const MOCK_PRODUCTS: Product[] = [
     colors: ["Teal/Purple"],
     category: "Jackets",
     description: "Authentic vintage windbreaker. Excellent condition.",
+  },
+  {
+    id: "prod-5",
+    shopId: "shop-5",
+    name: "Tactical Vest V3",
+    price: 150,
+    images: ["https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=800&q=80"],
+    sizes: ["M", "L"],
+    colors: ["Black", "Olive"],
+    category: "Techwear",
+    description: "Utility vest with 12 pockets and water-resistant coating.",
+  },
+    {
+    id: "prod-6",
+    shopId: "shop-6",
+    name: "Cyber Heart Choker",
+    price: 45,
+    images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80"],
+    sizes: ["One Size"],
+    colors: ["Pink", "Silver"],
+    category: "Accessories",
+    description: "Chrome-plated heart choker with LED accent.",
   },
 ];
 

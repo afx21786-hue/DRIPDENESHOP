@@ -1,17 +1,17 @@
 import { Link, useLocation } from "wouter";
-import { ShoppingBag, Search, User, Menu } from "lucide-react";
+import { Search, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
 import logo from "@assets/generated_images/dripden_app_logo_icon.png";
+import CartSidebar from "@/components/CartSidebar";
 
 export default function Navbar() {
   const [location] = useLocation();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const navLinks = [
-    { name: "Discover", href: "/" },
-    { name: "The Den", href: "/shops" },
+    { name: "DripDen", href: "/" },
     { name: "Trending", href: "/trending" },
   ];
 
@@ -53,12 +53,7 @@ export default function Navbar() {
             <Search className="w-5 h-5" />
           </Button>
           
-          <Link href="/cart">
-            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary relative">
-              <ShoppingBag className="w-5 h-5" />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full animate-pulse" />
-            </Button>
-          </Link>
+          <CartSidebar />
 
           <Link href="/auth">
             <Button variant="outline" size="sm" className="hidden sm:flex border-white/10 hover:bg-white/5 hover:text-primary">
