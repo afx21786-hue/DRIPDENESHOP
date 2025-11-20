@@ -7,13 +7,15 @@ import heroBg from "@assets/generated_images/futuristic_neon_streetwear_digital_
 import { useShop } from "@/lib/shop-context";
 
 export default function Home() {
-  const { searchTerm, setSearchTerm, selectedCategory, setSelectedCategory } = useShop();
+  const { searchTerm, setSearchTerm, selectedCategory, setSelectedCategory, selectedLocation, setSelectedLocation } = useShop();
 
   const filteredShops = MOCK_SHOPS.filter(shop => {
     const matchesSearch = shop.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
                           shop.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory ? shop.category === selectedCategory : true;
-    return matchesSearch && matchesCategory;
+    const matchesLocation = selectedLocation ? shop.address.includes(selectedLocation) : true;
+    
+    return matchesSearch && matchesCategory && matchesLocation;
   });
 
   const scrollToShops = () => {
@@ -120,7 +122,11 @@ export default function Home() {
               <p className="text-lg">No shops found matching your vibe.</p>
               <Button 
                 variant="link" 
-                onClick={() => {setSearchTerm(""); setSelectedCategory(null)}}
+                onClick={() => {
+                  setSearchTerm(""); 
+                  setSelectedCategory(null);
+                  setSelectedLocation(null);
+                }}
                 className="text-primary"
               >
                 Clear filters

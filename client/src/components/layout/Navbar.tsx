@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Search, Menu, SlidersHorizontal } from "lucide-react";
+import { Search, Menu, SlidersHorizontal, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -17,9 +17,19 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+const KERALA_DISTRICTS = [
+  "Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", 
+  "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", 
+  "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad"
+];
+
 export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const { searchTerm, setSearchTerm, selectedCategory, setSelectedCategory } = useShop();
+  const { 
+    searchTerm, setSearchTerm, 
+    selectedCategory, setSelectedCategory,
+    selectedLocation, setSelectedLocation 
+  } = useShop();
   const [location] = useLocation();
 
   const categories = Array.from(new Set(MOCK_SHOPS.map(s => s.category)));
@@ -44,7 +54,7 @@ export default function Navbar() {
           </a>
         </Link>
 
-        {/* Search Bar (Center) - Only show on Home or always accessible? Let's keep it always accessible but functional */}
+        {/* Search Bar (Center) */}
         <div className="flex-1 max-w-md relative hidden sm:block">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input 
@@ -63,34 +73,65 @@ export default function Navbar() {
             <Search className="w-5 h-5" />
           </Button>
           
-          {/* Filter Icon - Show near cart */}
+          {/* Filters - Show near cart */}
           {showFilters && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className={`text-muted-foreground hover:text-primary ${selectedCategory ? "text-primary bg-primary/10" : ""}`}>
-                  <SlidersHorizontal className="w-5 h-5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 bg-card border-white/10 backdrop-blur-xl">
-                <DropdownMenuLabel>Filter by Category</DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-white/10" />
-                <DropdownMenuCheckboxItem 
-                  checked={selectedCategory === null}
-                  onCheckedChange={() => setSelectedCategory(null)}
-                >
-                  All Shops
-                </DropdownMenuCheckboxItem>
-                {categories.map(cat => (
-                  <DropdownMenuCheckboxItem
-                    key={cat}
-                    checked={selectedCategory === cat}
-                    onCheckedChange={() => setSelectedCategory(cat === selectedCategory ? null : cat)}
+            <>
+              {/* Location Filter */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className={`text-muted-foreground hover:text-primary ${selectedLocation ? "text-primary bg-primary/10" : ""}`}>
+                    <MapPin className="w-5 h-5" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56 bg-card border-white/10 backdrop-blur-xl max-h-[300px] overflow-y-auto">
+                  <DropdownMenuLabel>Filter by District</DropdownMenuLabel>
+                  <DropdownMenuSeparator className="bg-white/10" />
+                  <DropdownMenuCheckboxItem 
+                    checked={selectedLocation === null}
+                    onCheckedChange={() => setSelectedLocation(null)}
                   >
-                    {cat}
+                    All Kerala
                   </DropdownMenuCheckboxItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+                  {KERALA_DISTRICTS.map(district => (
+                    <DropdownMenuCheckboxItem
+                      key={district}
+                      checked={selectedLocation === district}
+                      onCheckedChange={() => setSelectedLocation(district === selectedLocation ? null : district)}
+                    >
+                      {district}
+                    </DropdownMenuCheckboxItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              {/* Category Filter */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className={`text-muted-foreground hover:text-primary ${selectedCategory ? "text-primary bg-primary/10" : ""}`}>
+                    <SlidersHorizontal className="w-5 h-5" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56 bg-card border-white/10 backdrop-blur-xl">
+                  <DropdownMenuLabel>Filter by Category</DropdownMenuLabel>
+                  <DropdownMenuSeparator className="bg-white/10" />
+                  <DropdownMenuCheckboxItem 
+                    checked={selectedCategory === null}
+                    onCheckedChange={() => setSelectedCategory(null)}
+                  >
+                    All Shops
+                  </DropdownMenuCheckboxItem>
+                  {categories.map(cat => (
+                    <DropdownMenuCheckboxItem
+                      key={cat}
+                      checked={selectedCategory === cat}
+                      onCheckedChange={() => setSelectedCategory(cat === selectedCategory ? null : cat)}
+                    >
+                      {cat}
+                    </DropdownMenuCheckboxItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </>
           )}
 
           <CartSidebar />

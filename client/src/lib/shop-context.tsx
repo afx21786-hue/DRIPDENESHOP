@@ -5,6 +5,8 @@ interface ShopContextType {
   setSearchTerm: (term: string) => void;
   selectedCategory: string | null;
   setSelectedCategory: (category: string | null) => void;
+  selectedLocation: string | null;
+  setSelectedLocation: (location: string | null) => void;
 }
 
 const ShopContext = createContext<ShopContextType | undefined>(undefined);
@@ -12,9 +14,10 @@ const ShopContext = createContext<ShopContextType | undefined>(undefined);
 export function ShopProvider({ children }: { children: ReactNode }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
 
   return (
-    <ShopContext.Provider value={{ searchTerm, setSearchTerm, selectedCategory, setSelectedCategory }}>
+    <ShopContext.Provider value={{ searchTerm, setSearchTerm, selectedCategory, setSelectedCategory, selectedLocation, setSelectedLocation }}>
       {children}
     </ShopContext.Provider>
   );
