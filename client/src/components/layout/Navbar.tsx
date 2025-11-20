@@ -1,14 +1,29 @@
 import { Link, useLocation } from "wouter";
-import { Search, Menu } from "lucide-react";
+import { Search, Menu, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
 import logo from "@assets/generated_images/dripden_app_logo_icon.png";
 import CartSidebar from "@/components/CartSidebar";
+import { useShop } from "@/lib/shop-context";
+import { MOCK_SHOPS } from "@/lib/mockData";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuCheckboxItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const { searchTerm, setSearchTerm, selectedCategory, setSelectedCategory } = useShop();
+  const [location] = useLocation();
+
+  const categories = Array.from(new Set(MOCK_SHOPS.map(s => s.category)));
+  const showFilters = location === "/";
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-background/60 backdrop-blur-xl supports-[backdrop-filter]:bg-background/40">
@@ -29,13 +44,15 @@ export default function Navbar() {
           </a>
         </Link>
 
-        {/* Search Bar (Center) */}
+        {/* Search Bar (Center) - Only show on Home or always accessible? Let's keep it always accessible but functional */}
         <div className="flex-1 max-w-md relative hidden sm:block">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input 
             type="text" 
             placeholder="Search for shops, brands, or heat..." 
             className="w-full bg-white/5 border-white/10 pl-10 rounded-full focus-visible:ring-primary/50 transition-all hover:bg-white/10"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
 
@@ -46,6 +63,36 @@ export default function Navbar() {
             <Search className="w-5 h-5" />
           </Button>
           
+          {/* Filter Icon - Show near cart */}
+          {showFilters && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className={`text-muted-foreground hover:text-primary ${selectedCategory ? "text-primary bg-primary/10" : ""}`}>
+                  <SlidersHorizontal className="w-5 h-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56 bg-card border-white/10 backdrop-blur-xl">
+                <DropdownMenuLabel>Filter by Category</DropdownMenuLabel>
+                <DropdownMenuSeparator className="bg-white/10" />
+                <DropdownMenuCheckboxItem 
+                  checked={selectedCategory === null}
+                  onCheckedChange={() => setSelectedCategory(null)}
+                >
+                  All Shops
+                </DropdownMenuCheckboxItem>
+                {categories.map(cat => (
+                  <DropdownMenuCheckboxItem
+                    key={cat}
+                    checked={selectedCategory === cat}
+                    onCheckedChange={() => setSelectedCategory(cat === selectedCategory ? null : cat)}
+                  >
+                    {cat}
+                  </DropdownMenuCheckboxItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+
           <CartSidebar />
 
           <Link href="/auth">

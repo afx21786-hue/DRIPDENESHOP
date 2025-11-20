@@ -1,25 +1,13 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { MOCK_SHOPS } from "@/lib/mockData";
 import Navbar from "@/components/layout/Navbar";
 import ShopCard from "@/components/ShopCard";
 import { motion } from "framer-motion";
 import heroBg from "@assets/generated_images/futuristic_neon_streetwear_digital_lounge_background.png";
-import { Search, Filter, SlidersHorizontal, Check } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuCheckboxItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { useShop } from "@/lib/shop-context";
 
 export default function Home() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-
-  const categories = Array.from(new Set(MOCK_SHOPS.map(s => s.category)));
+  const { searchTerm, setSearchTerm, selectedCategory, setSelectedCategory } = useShop();
 
   const filteredShops = MOCK_SHOPS.filter(shop => {
     const matchesSearch = shop.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
@@ -114,77 +102,6 @@ export default function Home() {
 
       {/* Shop Directory Section */}
       <section id="shop-directory" className="py-20 container mx-auto px-4">
-        <div className="flex flex-col gap-8 mb-12">
-          <div>
-            <h2 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tighter mb-4">
-              The Directory
-            </h2>
-            <p className="text-muted-foreground max-w-xl">
-              Explore the curated list of independent streetwear boutiques, vintage archives, and digital concept stores.
-            </p>
-          </div>
-
-          {/* Controls */}
-          <div className="sticky top-20 z-30 bg-background/80 backdrop-blur-xl border-y border-white/5 py-4 -mx-4 px-4 md:mx-0 md:px-0 md:rounded-xl md:border">
-            <div className="flex flex-col md:flex-row gap-4 justify-between items-center">
-              
-              {/* Search */}
-              <div className="relative w-full md:w-96">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <input 
-                  type="text" 
-                  placeholder="Search shops..." 
-                  className="w-full bg-white/5 border border-white/10 rounded-full py-2 pl-10 pr-4 text-sm focus:outline-none focus:border-primary/50 transition-colors"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-              </div>
-
-              {/* Filter Dropdown */}
-              <div className="flex items-center gap-2 w-full md:w-auto">
-                 {selectedCategory && (
-                    <Button 
-                      variant="ghost" 
-                      size="sm" 
-                      className="bg-primary/10 text-primary gap-2"
-                      onClick={() => setSelectedCategory(null)}
-                    >
-                      {selectedCategory} <span className="text-xs opacity-50">✕</span>
-                    </Button>
-                  )}
-                
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="outline" size="sm" className="border-white/10 gap-2 ml-auto md:ml-0">
-                      <SlidersHorizontal className="w-4 h-4" />
-                      Filters
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56 bg-card border-white/10 backdrop-blur-xl">
-                    <DropdownMenuLabel>Categories</DropdownMenuLabel>
-                    <DropdownMenuSeparator className="bg-white/10" />
-                    <DropdownMenuCheckboxItem 
-                      checked={selectedCategory === null}
-                      onCheckedChange={() => setSelectedCategory(null)}
-                    >
-                      All Shops
-                    </DropdownMenuCheckboxItem>
-                    {categories.map(cat => (
-                      <DropdownMenuCheckboxItem
-                        key={cat}
-                        checked={selectedCategory === cat}
-                        onCheckedChange={() => setSelectedCategory(cat)}
-                      >
-                        {cat}
-                      </DropdownMenuCheckboxItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {filteredShops.length > 0 ? (
             filteredShops.map((shop, idx) => (
