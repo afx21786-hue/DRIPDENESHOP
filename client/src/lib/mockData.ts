@@ -7,6 +7,12 @@ import gothBanner from "@assets/generated_images/goth_ninja_shop_banner.png";
 import gothLogo from "@assets/generated_images/goth_ninja_shop_logo.png";
 import digitalBanner from "@assets/generated_images/digital_art_shop_banner.png";
 import digitalLogo from "@assets/generated_images/digital_art_shop_logo.png";
+import voidBanner from "@assets/generated_images/void_apparel_banner.png";
+import voidLogo from "@assets/generated_images/void_apparel_logo.png";
+import glitchLogo from "@assets/generated_images/glitch_vintage_logo.png";
+import cyberSkateBanner from "@assets/generated_images/cyber_skate_banner.png";
+import cyberSkateLogo from "@assets/generated_images/cyber_skate_logo.png";
+import neonKicksBanner from "@assets/generated_images/neon_kicks_banner.png";
 
 export const MOCK_SHOPS: Shop[] = [
   {
@@ -16,7 +22,7 @@ export const MOCK_SHOPS: Shop[] = [
     address: "123 Cyber Lane, Neo-Tokyo",
     ownerId: "owner-1",
     logoUrl: "https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=200&h=200",
-    bannerUrl: "https://images.unsplash.com/photo-1552346154-21d32cc4bc66?auto=format&fit=crop&w=1200&h=400",
+    bannerUrl: neonKicksBanner,
     rating: 4.8,
     category: "Footwear",
     verified: true,
@@ -27,8 +33,8 @@ export const MOCK_SHOPS: Shop[] = [
     description: "Minimalist streetwear designed for the void. Monochrome aesthetics.",
     address: "404 Null Ave, Digital City",
     ownerId: "owner-2",
-    logoUrl: "https://images.unsplash.com/photo-1529139574466-a302c27e3844?auto=format&fit=crop&w=200&h=200",
-    bannerUrl: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&h=400",
+    logoUrl: voidLogo,
+    bannerUrl: voidBanner,
     rating: 4.5,
     category: "Clothing",
     verified: false,
@@ -39,7 +45,7 @@ export const MOCK_SHOPS: Shop[] = [
     description: "Curated vintage finds from the 90s and Y2K era. Rare heat only.",
     address: "88 Retro Blvd, Vaporwave District",
     ownerId: "owner-3",
-    logoUrl: "https://images.unsplash.com/photo-1503341455253-b2e72333dbdb?auto=format&fit=crop&w=200&h=200",
+    logoUrl: glitchLogo,
     bannerUrl: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=1200&h=400",
     rating: 4.9,
     category: "Vintage",
@@ -51,8 +57,8 @@ export const MOCK_SHOPS: Shop[] = [
     description: "Decks, wheels, and hardware for the concrete jungle.",
     address: "720 Grind St, Skate Park",
     ownerId: "owner-4",
-    logoUrl: "https://images.unsplash.com/photo-1520048820963-b737978b31a4?auto=format&fit=crop&w=200&h=200",
-    bannerUrl: "https://images.unsplash.com/photo-1547447901-8e8e3f411443?auto=format&fit=crop&w=1200&h=400",
+    logoUrl: cyberSkateLogo,
+    bannerUrl: cyberSkateBanner,
     rating: 4.7,
     category: "Skate",
     verified: false,
