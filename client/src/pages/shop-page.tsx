@@ -3,7 +3,7 @@ import { MOCK_SHOPS, MOCK_PRODUCTS } from "@/lib/mockData";
 import Navbar from "@/components/layout/Navbar";
 import ProductCard from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
-import { MapPin, Star, Share2, Heart } from "lucide-react";
+import { MapPin, Star, Share2, Heart, CheckCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import NotFound from "@/pages/not-found";
 
@@ -40,16 +40,21 @@ export default function ShopPage() {
                 className="w-full h-full rounded-full object-cover"
               />
             </div>
-            <div className="absolute bottom-0 right-0 bg-primary text-black text-xs font-bold px-2 py-0.5 rounded-full border-2 border-background">
-              VERIFIED
-            </div>
+            {shop.verified && (
+              <div className="absolute bottom-0 right-0 bg-primary text-black text-xs font-bold px-2 py-0.5 rounded-full border-2 border-background flex items-center gap-1">
+                <CheckCircle className="w-3 h-3" />
+                VERIFIED
+              </div>
+            )}
           </div>
 
           {/* Details */}
           <div className="flex-1 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="text-3xl md:text-4xl font-display font-bold">{shop.name}</h1>
+                <h1 className="text-3xl md:text-4xl font-display font-bold flex items-center gap-2">
+                  {shop.name}
+                </h1>
                 <div className="flex items-center gap-4 text-sm text-muted-foreground mt-1">
                   <span className="flex items-center gap-1">
                     <MapPin className="w-4 h-4" /> {shop.address}

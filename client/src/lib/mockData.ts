@@ -19,6 +19,7 @@ export const MOCK_SHOPS: Shop[] = [
     bannerUrl: "https://images.unsplash.com/photo-1552346154-21d32cc4bc66?auto=format&fit=crop&w=1200&h=400",
     rating: 4.8,
     category: "Footwear",
+    verified: true,
   },
   {
     id: "shop-2",
@@ -30,6 +31,7 @@ export const MOCK_SHOPS: Shop[] = [
     bannerUrl: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&h=400",
     rating: 4.5,
     category: "Clothing",
+    verified: false,
   },
   {
     id: "shop-3",
@@ -41,6 +43,7 @@ export const MOCK_SHOPS: Shop[] = [
     bannerUrl: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=1200&h=400",
     rating: 4.9,
     category: "Vintage",
+    verified: false,
   },
   {
     id: "shop-4",
@@ -52,6 +55,7 @@ export const MOCK_SHOPS: Shop[] = [
     bannerUrl: "https://images.unsplash.com/photo-1547447901-8e8e3f411443?auto=format&fit=crop&w=1200&h=400",
     rating: 4.7,
     category: "Skate",
+    verified: false,
   },
   {
     id: "shop-5",
@@ -63,6 +67,7 @@ export const MOCK_SHOPS: Shop[] = [
     bannerUrl: techwearBanner,
     rating: 4.9,
     category: "Techwear",
+    verified: true,
   },
   {
     id: "shop-6",
@@ -74,6 +79,7 @@ export const MOCK_SHOPS: Shop[] = [
     bannerUrl: y2kBanner,
     rating: 4.6,
     category: "Pop",
+    verified: true,
   },
   {
     id: "shop-7",
@@ -85,6 +91,7 @@ export const MOCK_SHOPS: Shop[] = [
     bannerUrl: gothBanner,
     rating: 4.8,
     category: "Darkwear",
+    verified: true,
   },
   {
     id: "shop-8",
@@ -96,6 +103,7 @@ export const MOCK_SHOPS: Shop[] = [
     bannerUrl: digitalBanner,
     rating: 5.0,
     category: "Digital",
+    verified: true,
   },
 ];
 

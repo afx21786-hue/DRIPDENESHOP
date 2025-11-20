@@ -8,6 +8,7 @@ export interface Shop {
   bannerUrl: string;
   rating: number;
   category: string;
+  verified?: boolean;
 }
 
 export interface Product {
