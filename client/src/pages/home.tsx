@@ -5,8 +5,15 @@ import Navbar from "@/components/layout/Navbar";
 import ShopCard from "@/components/ShopCard";
 import { motion } from "framer-motion";
 import heroBg from "@assets/generated_images/futuristic_neon_streetwear_digital_lounge_background.png";
-import { Search, Filter, SlidersHorizontal, ArrowDown } from "lucide-react";
-import { Link } from "wouter";
+import { Search, Filter, SlidersHorizontal, Check } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuCheckboxItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function Home() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -133,32 +140,46 @@ export default function Home() {
                 />
               </div>
 
-              {/* Filters */}
-              <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  className={!selectedCategory ? "bg-primary/10 text-primary" : "text-muted-foreground"}
-                  onClick={() => setSelectedCategory(null)}
-                >
-                  All
-                </Button>
-                {categories.map(cat => (
-                  <Button
-                    key={cat}
-                    variant="ghost"
-                    size="sm"
-                    className={selectedCategory === cat ? "bg-primary/10 text-primary" : "text-muted-foreground"}
-                    onClick={() => setSelectedCategory(cat)}
-                  >
-                    {cat}
-                  </Button>
-                ))}
-                <div className="w-px h-6 bg-white/10 mx-2" />
-                <Button variant="outline" size="sm" className="border-white/10 gap-2">
-                  <SlidersHorizontal className="w-4 h-4" />
-                  Filters
-                </Button>
+              {/* Filter Dropdown */}
+              <div className="flex items-center gap-2 w-full md:w-auto">
+                 {selectedCategory && (
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      className="bg-primary/10 text-primary gap-2"
+                      onClick={() => setSelectedCategory(null)}
+                    >
+                      {selectedCategory} <span className="text-xs opacity-50">✕</span>
+                    </Button>
+                  )}
+                
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" size="sm" className="border-white/10 gap-2 ml-auto md:ml-0">
+                      <SlidersHorizontal className="w-4 h-4" />
+                      Filters
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56 bg-card border-white/10 backdrop-blur-xl">
+                    <DropdownMenuLabel>Categories</DropdownMenuLabel>
+                    <DropdownMenuSeparator className="bg-white/10" />
+                    <DropdownMenuCheckboxItem 
+                      checked={selectedCategory === null}
+                      onCheckedChange={() => setSelectedCategory(null)}
+                    >
+                      All Shops
+                    </DropdownMenuCheckboxItem>
+                    {categories.map(cat => (
+                      <DropdownMenuCheckboxItem
+                        key={cat}
+                        checked={selectedCategory === cat}
+                        onCheckedChange={() => setSelectedCategory(cat)}
+                      >
+                        {cat}
+                      </DropdownMenuCheckboxItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import { Shop } from "@/lib/types";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Star, MapPin } from "lucide-react";
+import { Star, MapPin, CheckCircle } from "lucide-react";
 
 interface ShopCardProps {
   shop: Shop;
@@ -38,6 +38,11 @@ export default function ShopCard({ shop }: ShopCardProps) {
                   className="h-full w-full rounded-full object-cover"
                 />
               </div>
+              {shop.verified && (
+                <div className="absolute bottom-0 right-0 bg-primary text-black rounded-full p-0.5 border-2 border-background" title="Verified Shop">
+                  <CheckCircle className="w-3 h-3" />
+                </div>
+              )}
             </div>
 
             {/* Info */}
