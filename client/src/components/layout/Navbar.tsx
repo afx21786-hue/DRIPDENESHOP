@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Search, Menu, SlidersHorizontal, MapPin, Sun, Moon } from "lucide-react";
+import { Search, Menu, SlidersHorizontal, MapPin, Sun, Moon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -8,14 +8,9 @@ import CartSidebar from "@/components/CartSidebar";
 import { useShop } from "@/lib/shop-context";
 import { MOCK_SHOPS } from "@/lib/mockData";
 import { useTheme } from "next-themes";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuCheckboxItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
 
 const KERALA_DISTRICTS = [
   "Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", 
@@ -90,77 +85,103 @@ export default function Navbar() {
           
           {/* Filters - Show near cart */}
           {showFilters && (
-            <>
-              {/* Location Filter */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className={`text-muted-foreground hover:text-primary ${selectedLocation ? "text-primary bg-primary/10" : ""}`}>
-                    <MapPin className="w-5 h-5" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56 bg-card border-white/10 backdrop-blur-xl max-h-[300px] overflow-y-auto">
-                  <DropdownMenuLabel>Filter by Location</DropdownMenuLabel>
-                  <DropdownMenuSeparator className="bg-white/10" />
-                  <DropdownMenuCheckboxItem 
-                    checked={selectedLocation === null}
-                    onCheckedChange={() => setSelectedLocation(null)}
-                  >
-                    All Locations
-                  </DropdownMenuCheckboxItem>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className={`text-muted-foreground hover:text-primary ${(selectedCategory || selectedLocation) ? "text-primary bg-primary/10" : ""}`}
+                >
+                  <SlidersHorizontal className="w-5 h-5" />
+                  {(selectedCategory || selectedLocation) && (
+                    <span className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full" />
+                  )}
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-md bg-background/80 backdrop-blur-xl border-white/10">
+                <DialogHeader>
+                  <DialogTitle className="font-display text-xl">Filter Shops</DialogTitle>
+                </DialogHeader>
+                
+                <Tabs defaultValue="category" className="w-full mt-4">
+                  <TabsList className="w-full grid grid-cols-2 bg-muted/50">
+                    <TabsTrigger value="category">Category</TabsTrigger>
+                    <TabsTrigger value="location">Location</TabsTrigger>
+                  </TabsList>
                   
-                  <DropdownMenuLabel className="text-xs text-muted-foreground mt-2">Cities / Places</DropdownMenuLabel>
-                  {specificLocations.map(loc => (
-                    <DropdownMenuCheckboxItem
-                      key={loc}
-                      checked={selectedLocation === loc}
-                      onCheckedChange={() => setSelectedLocation(loc === selectedLocation ? null : loc)}
-                    >
-                      {loc}
-                    </DropdownMenuCheckboxItem>
-                  ))}
+                  <TabsContent value="category" className="mt-4 space-y-4 max-h-[60vh] overflow-y-auto pr-2">
+                    <div className="flex flex-wrap gap-2">
+                      <Badge 
+                        variant={selectedCategory === null ? "default" : "outline"}
+                        className="cursor-pointer px-3 py-1.5 text-sm hover:bg-primary hover:text-primary-foreground transition-colors"
+                        onClick={() => setSelectedCategory(null)}
+                      >
+                        All Categories
+                      </Badge>
+                      {categories.map(cat => (
+                        <Badge 
+                          key={cat}
+                          variant={selectedCategory === cat ? "default" : "outline"}
+                          className="cursor-pointer px-3 py-1.5 text-sm hover:bg-primary hover:text-primary-foreground transition-colors"
+                          onClick={() => setSelectedCategory(cat === selectedCategory ? null : cat)}
+                        >
+                          {cat}
+                        </Badge>
+                      ))}
+                    </div>
+                  </TabsContent>
+                  
+                  <TabsContent value="location" className="mt-4 space-y-6 max-h-[60vh] overflow-y-auto pr-2">
+                    <div>
+                      <h4 className="text-sm font-medium text-muted-foreground mb-3">Quick Select</h4>
+                      <div className="flex flex-wrap gap-2">
+                        <Badge 
+                          variant={selectedLocation === null ? "default" : "outline"}
+                          className="cursor-pointer px-3 py-1.5 text-sm hover:bg-primary hover:text-primary-foreground transition-colors"
+                          onClick={() => setSelectedLocation(null)}
+                        >
+                          Everywhere
+                        </Badge>
+                        {specificLocations.map(loc => (
+                          <Badge 
+                            key={loc}
+                            variant={selectedLocation === loc ? "default" : "outline"}
+                            className="cursor-pointer px-3 py-1.5 text-sm hover:bg-primary hover:text-primary-foreground transition-colors"
+                            onClick={() => setSelectedLocation(loc === selectedLocation ? null : loc)}
+                          >
+                            {loc}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
 
-                  <DropdownMenuSeparator className="bg-white/10 my-2" />
-                  <DropdownMenuLabel className="text-xs text-muted-foreground">Districts</DropdownMenuLabel>
-                  {KERALA_DISTRICTS.map(district => (
-                    <DropdownMenuCheckboxItem
-                      key={district}
-                      checked={selectedLocation === district}
-                      onCheckedChange={() => setSelectedLocation(district === selectedLocation ? null : district)}
-                    >
-                      {district}
-                    </DropdownMenuCheckboxItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+                    <div>
+                      <h4 className="text-sm font-medium text-muted-foreground mb-3">Districts</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {KERALA_DISTRICTS.map(district => (
+                          <Badge 
+                            key={district}
+                            variant={selectedLocation === district ? "default" : "outline"}
+                            className="cursor-pointer px-3 py-1.5 text-sm hover:bg-primary hover:text-primary-foreground transition-colors"
+                            onClick={() => setSelectedLocation(district === selectedLocation ? null : district)}
+                          >
+                            {district}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  </TabsContent>
+                </Tabs>
 
-              {/* Category Filter */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className={`text-muted-foreground hover:text-primary ${selectedCategory ? "text-primary bg-primary/10" : ""}`}>
-                    <SlidersHorizontal className="w-5 h-5" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56 bg-card border-white/10 backdrop-blur-xl">
-                  <DropdownMenuLabel>Filter by Category</DropdownMenuLabel>
-                  <DropdownMenuSeparator className="bg-white/10" />
-                  <DropdownMenuCheckboxItem 
-                    checked={selectedCategory === null}
-                    onCheckedChange={() => setSelectedCategory(null)}
-                  >
-                    All Shops
-                  </DropdownMenuCheckboxItem>
-                  {categories.map(cat => (
-                    <DropdownMenuCheckboxItem
-                      key={cat}
-                      checked={selectedCategory === cat}
-                      onCheckedChange={() => setSelectedCategory(cat === selectedCategory ? null : cat)}
-                    >
-                      {cat}
-                    </DropdownMenuCheckboxItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </>
+                <div className="mt-6 flex justify-end">
+                  <DialogClose asChild>
+                    <Button className="w-full sm:w-auto">
+                      Show Results
+                    </Button>
+                  </DialogClose>
+                </div>
+              </DialogContent>
+            </Dialog>
           )}
 
           <CartSidebar />
