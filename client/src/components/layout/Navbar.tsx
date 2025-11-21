@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState, useEffect } from "react";
-import logo from "@assets/generated_images/modern_streetwear_logo_with_letter_d.png";
+import logo from "@assets/generated_images/dripden_app_logo_icon.png";
 import CartSidebar from "@/components/CartSidebar";
 import { useShop } from "@/lib/shop-context";
 import { MOCK_SHOPS } from "@/lib/mockData";
@@ -56,7 +56,7 @@ export default function Navbar() {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
               />
             </div>
-            <span className="font-display font-bold text-xl tracking-tighter bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent hidden sm:block">
+            <span className="font-display font-bold text-xl tracking-tighter text-foreground dark:bg-gradient-to-r dark:from-primary dark:to-accent dark:bg-clip-text dark:text-transparent hidden sm:block">
               DripDen
             </span>
           </a>

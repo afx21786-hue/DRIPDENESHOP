@@ -29,6 +29,12 @@ export default function Auth() {
 
           <div className="bg-card border border-white/10 p-6 rounded-2xl space-y-6 backdrop-blur-sm">
             <div className="space-y-4">
+              {mode === "signup" && (
+                <div className="space-y-2">
+                  <Label>Username</Label>
+                  <Input type="text" placeholder="drip_god" className="bg-white/5 border-white/10" />
+                </div>
+              )}
               <div className="space-y-2">
                 <Label>Email</Label>
                 <Input type="email" placeholder="drip@example.com" className="bg-white/5 border-white/10" />
