@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
-import logo from "@assets/generated_images/dripden_app_logo_icon.png";
+import logo from "@assets/generated_images/modern_streetwear_logo_with_letter_d.png";
 import CartSidebar from "@/components/CartSidebar";
 import { useShop } from "@/lib/shop-context";
 import { MOCK_SHOPS } from "@/lib/mockData";
