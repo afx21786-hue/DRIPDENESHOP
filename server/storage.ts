@@ -93,53 +93,8 @@ export class DatabaseStorage implements IStorage {
     // Ideally we should preserve the mapping if frontend relies on specific IDs
     // But since we are migrating, we will update frontend to fetch from DB
     
-    // Hardcoded seed data based on mockData to avoid client imports
-    const shopsData: InsertShop[] = [
-      {
-        name: "Neon Kicks",
-        description: "Exclusive drops and futuristic footwear for the modern stepper.",
-        address: "Kochi, Ernakulam",
-        ownerId: "owner-1",
-        logoUrl: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=200&q=80",
-        bannerUrl: "https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=800&q=80",
-        rating: "4.8",
-        category: "Footwear",
-        verified: true,
-      },
-      {
-        name: "Void Apparel",
-        description: "Minimalist streetwear designed for the void. Monochrome aesthetics.",
-        address: "Technopark, Thiruvananthapuram",
-        ownerId: "owner-2",
-        logoUrl: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=200&q=80",
-        bannerUrl: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80",
-        rating: "4.5",
-        category: "Clothing",
-        verified: false,
-      },
-      {
-        name: "Urban Archive",
-        description: "Vintage and rare finds from the golden era of streetwear.",
-        address: "Kozhikode, Calicut",
-        ownerId: "owner-3",
-        logoUrl: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=200&q=80",
-        bannerUrl: "https://images.unsplash.com/photo-1511556820780-d912e42b4980?auto=format&fit=crop&w=800&q=80",
-        rating: "4.9",
-        category: "Vintage",
-        verified: true,
-      },
-      {
-        name: "Drip Lab",
-        description: "Experimental designs and limited edition collaborations.",
-        address: "Kottayam, Kerala",
-        ownerId: "owner-4",
-        logoUrl: "https://images.unsplash.com/photo-1618453292610-67a95c322f7f?auto=format&fit=crop&w=200&q=80",
-        bannerUrl: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=800&q=80",
-        rating: "4.7",
-        category: "Designer",
-        verified: true,
-      },
-    ];
+    // No demo shops - users will create their own shops
+    const shopsData: InsertShop[] = [];
 
     // We insert shops first to get their IDs
     const createdShops = await db.insert(shops).values(shopsData).returning();
