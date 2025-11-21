@@ -77,7 +77,7 @@ export default function Navbar() {
         {/* Search Bar (Center) */}
         {location !== "/auth" && (
           <div className="flex-1 max-w-md relative hidden sm:block">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
             <Input 
               type="text" 
               placeholder="Search for shops, brands, or heat..." 
