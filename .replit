@@ -67,4 +67,16 @@ VITE_FIREBASE_PROJECT_ID = "dripden-bethedrip"
 VITE_FIREBASE_STORAGE_BUCKET = "dripden-bethedrip.firebasestorage.app"
 VITE_FIREBASE_MESSAGING_SENDER_ID = "932150138473"
 VITE_FIREBASE_APP_ID = "1:932150138473:web:1098aea8bad85712a4f4f8"
-FIREBASE_SERVICE_ACCOUNT = "firebase-adminsdk-fbsvc@dripden-bethedrip.iam.gserviceaccount.co"
+FIREBASE_SERVICE_ACCOUNT = '''
+{"type": "service_account",
+  "project_id": "dripden-bethedrip",
+  "private_key_id": "542fa08cc122e9bf809402a5fccfba8183233aa8",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDa9ExC7RxFofZW\nRkZBzu57sodH0nzs34AybnpZxRxE4kBhoy2QLV6sPU4WLeF6HDr+miPhqjil3Z3Y\noxTC7JQaHvdlM7qe4/Ctixec4g3WoY777rHqPEGfQWCFCy+N2L8XDvBxnbSteCwb\nqKcdcyL0KXAbYWdIAvkAtqvCeLM4GdBNJrqvQtn9dHM7Mk+PQrKaey03DSO4cveb\nVC9H4vesDtOPrR9lNDboYcQ1XldXJRpwUqahcorQNnER9Q+d4DDTB1UyPwtwVEJp\n7TGUaADEsy3hFjpPCGDNMSlLZrlP7IIXAcCxFgrgKkxz8qlzPgpiY9qwGKN7uBlI\nZ9H+/yGrAgMBAAECggEAQD2yTGaeR23sRUbsIS3SOffZCkEfRy6SQfm5KzKSh0Fs\ny1jhqu4s21NHYGmIwNeclYvrIDBd24iI4gGDO2fHUlyokIhbZngRaxGm1XBbyA/x\n0Egp6kRQqqW3aIGuK6ue8WiAMo2nb8gVBO54TcM0y7eGvXnYIEBDB6sQ/QeF6dzZ\ny1FsSAnb2VtzCRxehVF/XRbHRCSj0xaqzt8x+9uW3Ou7OXmZv3QEGTW1S3g3BrVy\n3NrrPkOkoiK0bztoQzOlBMs+8Wiv0MPWXjBw/Pt44cgZR30j6Hbu8bHq6WBDFN2p\n+wheSqdyLWOxE/sBLA8CQhemjYbuJZpkdSK5/S1i7QKBgQD9Nn43PBXNE8aSKBDD\n1LxE5JqQhIBMANOtuSR3YCpenDBs3KcMydq7hKu2XXGfFxRHhiJtUpAmNEpQzcjA\nLMEbvrbokII/hg6Rvu7XRPqb2jqAJ/SOq8JVe0BzmVCb6Jo0XvOueFsQtPlBAO0e\nXaujsFL1bvzdE86NNd9No0qoHwKBgQDdXUVCbUvR0VFsrhbF/H5dYVWWSbvR7D6F\nMeooKhu1NO0CyO1HpAbHA6SbSNLZ/OR2TTKZWYzO3hzppfGC0Ueov2WMwWAeJ1ig\nfCVJNA4eEHmpulnNRevEH8GxAxPCSKg2IaB/BRIQQ8iS1SzDVwTcQMgzlRWFoNcx\nj0kfb5xE9QKBgQDrLWKa4IaLG5PxiZ7Qk9Rs1DougbI7ZQU1s+CHs1yG1OAxK9tH\niG9MfNOTJET0ctYV/CIbkXRq12Qymn6a5rZQk5iEdjtSzqrXeROSAvIUMOLmxrVg\nkWyEQl5BP6NbuvUGMS543DYQVVWvpzGUY4GYHZtfcz8OAmh0RRXqoQAlFwKBgCFg\nA6Y9RlYvIgCpysM1C3RWzYmoOkovPUnlubEukBjlDusBkkzf3Sm6UeIbu7akG2n+\nv6dBSiqScHeFzoDzvsMhgFUVfsFtGz6vGQwNbid4Qm+lqg56AU8DnrdqiFsdi0cG\nEOW1xQBwx9fjjikxgIkYt1aXnrQUCP3u5Y54zG3VAoGAFQCJrUrrZBzIeph8TuHC\nszOAUWv3qjwKlYD2YlUF8JjefBhLyPLrCg/5DwEWhaS+HVUwgRq8iHO0IUzGqd3Q\nrPkpD33btvegHQISG7Gd2vXjwgczyciNox8ZBu439+ThOTHHu5a6SUpb3HKrw7rK\nHpi4unf54mfsP6E9HdZGvJo=\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@dripden-bethedrip.iam.gserviceaccount.com",
+  "client_id": "103062827643241498871",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40dripden-bethedrip.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}'''
