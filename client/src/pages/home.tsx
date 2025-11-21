@@ -42,7 +42,7 @@ export default function Home() {
         {/* Background with Overlay */}
         <div className="absolute inset-0 z-0">
           <img 
-            src={isDark ? heroBgDark : heroBgLight} 
+            src={heroBgLight} 
             alt="Hero Background" 
             className="w-full h-full object-cover transition-opacity duration-500"
           />
