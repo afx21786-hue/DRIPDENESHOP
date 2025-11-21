@@ -44,7 +44,7 @@ export default function Navbar() {
   const showFilters = location === "/";
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-background/60 backdrop-blur-xl supports-[backdrop-filter]:bg-background/40">
+    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
         {/* Logo */}
         <Link href="/">
@@ -68,7 +68,7 @@ export default function Navbar() {
           <Input 
             type="text" 
             placeholder="Search for shops, brands, or heat..." 
-            className="w-full bg-white/5 border-white/10 pl-10 rounded-full focus-visible:ring-primary/50 transition-all hover:bg-white/10"
+            className="w-full bg-muted/50 border-border/50 pl-10 rounded-full focus-visible:ring-primary/50 transition-all hover:bg-muted/80 text-foreground placeholder:text-muted-foreground"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />

@@ -3,11 +3,20 @@ import { MOCK_SHOPS } from "@/lib/mockData";
 import Navbar from "@/components/layout/Navbar";
 import ShopCard from "@/components/ShopCard";
 import { motion } from "framer-motion";
-import heroBg from "@assets/generated_images/futuristic_neon_streetwear_digital_lounge_background.png";
+import heroBgDark from "@assets/generated_images/futuristic_neon_streetwear_digital_lounge_background.png";
+import heroBgLight from "@assets/generated_images/high-fashion_bright_concrete_studio_background.png";
 import { useShop } from "@/lib/shop-context";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 export default function Home() {
   const { searchTerm, setSearchTerm, selectedCategory, setSelectedCategory, selectedLocation, setSelectedLocation } = useShop();
+  const { theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const filteredShops = MOCK_SHOPS.filter(shop => {
     const matchesSearch = shop.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
@@ -22,6 +31,8 @@ export default function Home() {
     document.getElementById('shop-directory')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const isDark = !mounted || theme === 'dark';
+
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-black font-sans">
       <Navbar />
@@ -31,11 +42,11 @@ export default function Home() {
         {/* Background with Overlay */}
         <div className="absolute inset-0 z-0">
           <img 
-            src={heroBg} 
+            src={isDark ? heroBgDark : heroBgLight} 
             alt="Hero Background" 
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transition-opacity duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-background" />
+          <div className={`absolute inset-0 bg-gradient-to-b ${isDark ? 'from-black/30 via-black/60' : 'from-white/30 via-white/40'} to-background`} />
           <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
         </div>
 
@@ -66,11 +77,11 @@ export default function Home() {
             <Button 
               size="lg" 
               onClick={scrollToShops}
-              className="h-12 px-8 text-base rounded-full bg-white text-black hover:bg-primary hover:text-black transition-all duration-300 border-none"
+              className={`h-12 px-8 text-base rounded-full transition-all duration-300 border-none ${isDark ? 'bg-white text-black hover:bg-primary hover:text-black' : 'bg-black text-white hover:bg-primary hover:text-black'}`}
             >
               Explore Shops
             </Button>
-            <Button size="lg" variant="outline" className="h-12 px-8 text-base rounded-full border-white/20 bg-white/5 hover:bg-white/10 hover:border-white/40 backdrop-blur-sm">
+            <Button size="lg" variant="outline" className="h-12 px-8 text-base rounded-full border-border/20 bg-background/5 hover:bg-background/10 hover:border-border/40 backdrop-blur-sm">
               Open Your Shop
             </Button>
           </motion.div>
@@ -78,26 +89,27 @@ export default function Home() {
 
         {/* Scroll Indicator */}
         <motion.div 
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 flex flex-col items-center gap-2 cursor-pointer"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground/50 flex flex-col items-center gap-2 cursor-pointer"
           animate={{ y: [0, 10, 0] }}
           transition={{ repeat: Infinity, duration: 2 }}
           onClick={scrollToShops}
         >
           <span className="text-[10px] uppercase tracking-widest">Scroll</span>
-          <div className="w-px h-12 bg-gradient-to-b from-white/0 via-white/50 to-white/0" />
+          <div className="w-px h-12 bg-gradient-to-b from-transparent via-muted-foreground/50 to-transparent" />
         </motion.div>
       </section>
 
       {/* Marquee / Vibe Check */}
-      <section className="py-10 border-y border-white/5 bg-white/[0.02] overflow-hidden">
+      <section className="py-10 border-y border-border/5 bg-muted/5 overflow-hidden">
         <div className="flex whitespace-nowrap animate-marquee">
           {[...Array(10)].map((_, i) => (
-            <span key={i} className="text-4xl md:text-6xl font-display font-black text-white/5 mx-8 uppercase tracking-tight select-none">
+            <span key={i} className="text-4xl md:text-6xl font-display font-black text-muted-foreground/10 mx-8 uppercase tracking-tight select-none">
               Drip Or Drown • Local Heat • Global Reach • 
             </span>
           ))}
         </div>
       </section>
+
 
       {/* Shop Directory Section */}
       <section id="shop-directory" className="py-20 container mx-auto px-4">
