@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState, useEffect } from "react";
-import logo from "@assets/generated_images/dripden_app_logo_icon.png";
 import CartSidebar from "@/components/CartSidebar";
 import { useShop } from "@/lib/shop-context";
 import { MOCK_SHOPS } from "@/lib/mockData";
@@ -49,16 +48,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/">
           <a className="flex items-center gap-2 group shrink-0">
-            <div className="relative w-8 h-8 overflow-hidden rounded-lg">
-              <img 
-                src={logo} 
-                alt="DripDen Logo" 
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-            <span className="font-display font-bold text-xl tracking-tighter text-foreground dark:bg-gradient-to-r dark:from-primary dark:to-accent dark:bg-clip-text dark:text-transparent hidden sm:block">
-              DripDen
-            </span>
+            {/* Logo removed as per request */}
           </a>
         </Link>
 

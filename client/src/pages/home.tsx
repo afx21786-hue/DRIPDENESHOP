@@ -48,7 +48,7 @@ export default function Home() {
             alt="Hero Background" 
             className="w-full h-full object-cover transition-opacity duration-500"
           />
-          <div className={`absolute inset-0 bg-gradient-to-b ${isDark ? 'from-black/30 via-black/60' : 'from-transparent via-transparent'} to-background`} />
+          <div className={`absolute inset-0 bg-gradient-to-b ${isDark ? 'from-black/10 via-black/30' : 'from-transparent via-transparent'} to-background`} />
           <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
         </div>
 
