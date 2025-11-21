@@ -23,6 +23,10 @@ externalPort = 3002
 localPort = 37105
 externalPort = 3001
 
+[[ports]]
+localPort = 42965
+externalPort = 3000
+
 [env]
 PORT = "5000"
 
@@ -63,4 +67,4 @@ VITE_FIREBASE_PROJECT_ID = "dripden-bethedrip"
 VITE_FIREBASE_STORAGE_BUCKET = "dripden-bethedrip.firebasestorage.app"
 VITE_FIREBASE_MESSAGING_SENDER_ID = "932150138473"
 VITE_FIREBASE_APP_ID = "1:932150138473:web:1098aea8bad85712a4f4f8"
-FIREBASE_SERVICE_ACCOUNT = "firebase-adminsdk-fbsvc@dripden-bethedrip.iam.gserviceaccount.com"
+FIREBASE_SERVICE_ACCOUNT = "firebase-adminsdk-fbsvc@dripden-bethedrip.iam.gserviceaccount.co"

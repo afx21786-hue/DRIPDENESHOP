@@ -68,12 +68,10 @@ export default function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
         {/* Logo */}
-        <Link href="/">
-          <a className="flex items-center gap-2 group shrink-0">
-            <span className="font-display font-bold text-xl tracking-tighter text-foreground dark:bg-gradient-to-r dark:from-primary dark:to-accent dark:bg-clip-text dark:text-transparent">
-              DripDen
-            </span>
-          </a>
+        <Link href="/" className="flex items-center gap-2 group shrink-0">
+          <span className="font-display font-bold text-xl tracking-tighter text-foreground dark:bg-gradient-to-r dark:from-primary dark:to-accent dark:bg-clip-text dark:text-transparent">
+            DripDen
+          </span>
         </Link>
 
         {/* Search Bar (Center) */}
@@ -236,7 +234,7 @@ export default function Navbar() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Link href="/login">
+            <Link href="/login" asChild>
               <Button variant="outline" size="sm" className="hidden sm:flex border-white/10 hover:bg-white/5 hover:text-primary" data-testid="button-signin">
                 Sign In
               </Button>
@@ -252,13 +250,12 @@ export default function Navbar() {
             </SheetTrigger>
             <SheetContent side="right" className="border-l-white/10 bg-background/95 backdrop-blur-xl">
               <div className="flex flex-col gap-6 mt-8">
-                <Link href="/">
-                  <a 
-                    className="text-2xl font-display font-bold text-foreground hover:text-primary transition-colors"
-                    onClick={() => setIsMobileOpen(false)}
-                  >
-                    Home
-                  </a>
+                <Link 
+                  href="/"
+                  onClick={() => setIsMobileOpen(false)}
+                  className="text-2xl font-display font-bold text-foreground hover:text-primary transition-colors"
+                >
+                  Home
                 </Link>
                 <div className="h-px bg-white/10 my-2" />
                 
@@ -296,12 +293,13 @@ export default function Navbar() {
                     </Button>
                   </>
                 ) : (
-                  <Link href="/login">
-                    <a onClick={() => setIsMobileOpen(false)}>
-                      <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-                        Sign In
-                      </Button>
-                    </a>
+                  <Link href="/login" asChild>
+                    <Button 
+                      onClick={() => setIsMobileOpen(false)}
+                      className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                    >
+                      Sign In
+                    </Button>
                   </Link>
                 )}
               </div>
