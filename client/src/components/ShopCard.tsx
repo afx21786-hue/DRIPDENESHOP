@@ -19,7 +19,7 @@ export default function ShopCard({ shop }: ShopCardProps) {
           
           {/* Banner Image */}
           <div className="h-32 w-full overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10" />
+            <div className="absolute inset-0 dark:bg-gradient-to-t dark:from-black/80 dark:to-transparent z-10" />
             <img 
               src={shop.bannerUrl} 
               alt={shop.name}
