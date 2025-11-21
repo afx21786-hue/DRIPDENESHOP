@@ -44,5 +44,12 @@ export type Shop = typeof shops.$inferSelect;
 export type InsertShop = z.infer<typeof insertShopSchema>;
 export type Product = typeof products.$inferSelect;
 export type InsertProduct = z.infer<typeof insertProductSchema>;
-export type CartItem = typeof cartItems.$inferSelect;
+export type DbCartItem = typeof cartItems.$inferSelect;
 export type InsertCartItem = z.infer<typeof insertCartItemSchema>;
+
+// Frontend CartItem type that includes product details
+export type CartItem = Product & {
+  quantity: number;
+  selectedSize: string;
+  selectedColor: string;
+};
