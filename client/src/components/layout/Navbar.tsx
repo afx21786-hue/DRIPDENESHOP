@@ -6,11 +6,12 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState, useEffect } from "react";
 import CartSidebar from "@/components/CartSidebar";
 import { useShop } from "@/lib/shop-context";
-import { MOCK_SHOPS } from "@/lib/mockData";
 import { useTheme } from "next-themes";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { useQuery } from "@tanstack/react-query";
+import { Shop } from "@shared/schema";
 
 const KERALA_DISTRICTS = [
   "Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", 
@@ -29,13 +30,17 @@ export default function Navbar() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
+  const { data: shops = [] } = useQuery<Shop[]>({ 
+    queryKey: ["/api/shops"]
+  });
+
   // Avoid hydration mismatch
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const categories = Array.from(new Set(MOCK_SHOPS.map(s => s.category)));
-  const specificLocations = Array.from(new Set(MOCK_SHOPS.map(s => s.address.split(',')[0].trim())));
+  const categories = Array.from(new Set(shops.map(s => s.category)));
+  const specificLocations = Array.from(new Set(shops.map(s => s.address.split(',')[0].trim())));
   const showFilters = location === "/";
 
   return (

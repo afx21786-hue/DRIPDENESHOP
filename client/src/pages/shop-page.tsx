@@ -1,17 +1,28 @@
 import { useParams, Link } from "wouter";
-import { MOCK_SHOPS, MOCK_PRODUCTS } from "@/lib/mockData";
 import Navbar from "@/components/layout/Navbar";
 import ProductCard from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { MapPin, Star, Share2, Heart, CheckCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import NotFound from "@/pages/not-found";
+import { useQuery } from "@tanstack/react-query";
+import { Shop, Product } from "@shared/schema";
 
 export default function ShopPage() {
   const { id } = useParams();
-  const shop = MOCK_SHOPS.find(s => s.id === id);
-  const products = MOCK_PRODUCTS.filter(p => p.shopId === id);
+  const idNum = parseInt(id || "0");
 
+  const { data: shop, isLoading: shopLoading } = useQuery<Shop>({
+    queryKey: [`/api/shops/${idNum}`],
+    enabled: !!idNum
+  });
+
+  const { data: products = [] } = useQuery<Product[]>({
+    queryKey: [`/api/products?shopId=${idNum}`],
+    enabled: !!idNum
+  });
+
+  if (shopLoading) return <div className="min-h-screen bg-background flex items-center justify-center">Loading...</div>;
   if (!shop) return <NotFound />;
 
   return (
@@ -60,7 +71,7 @@ export default function ShopPage() {
                     <MapPin className="w-4 h-4" /> {shop.address}
                   </span>
                   <span className="flex items-center gap-1 text-amber-400">
-                    <Star className="w-4 h-4 fill-current" /> {shop.rating}
+                    <Star className="w-4 h-4 fill-current" /> {Number(shop.rating)}
                   </span>
                 </div>
               </div>
@@ -111,3 +122,4 @@ export default function ShopPage() {
     </div>
   );
 }
+

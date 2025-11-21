@@ -1,5 +1,4 @@
 import { useParams } from "wouter";
-import { MOCK_PRODUCTS, MOCK_SHOPS } from "@/lib/mockData";
 import Navbar from "@/components/layout/Navbar";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
@@ -7,6 +6,9 @@ import { ArrowLeft, Minus, Plus, Heart, Share } from "lucide-react";
 import { Link } from "wouter";
 import { useState } from "react";
 import NotFound from "@/pages/not-found";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Product, Shop } from "@shared/schema";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function ProductPage() {
   const { id } = useParams();
@@ -14,12 +16,48 @@ export default function ProductPage() {
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
-  const product = MOCK_PRODUCTS.find(p => p.id === id);
+  const { data: product, isLoading: productLoading } = useQuery<Product>({
+    queryKey: [`/api/products/${id}`],
+    enabled: !!id
+  });
+
+  const { data: shop } = useQuery<Shop>({
+    queryKey: [`/api/shops/${product?.shopId}`],
+    enabled: !!product?.shopId
+  });
+
+  const addToCartMutation = useMutation({
+    mutationFn: async () => {
+      if (!product) return;
+      await apiRequest("POST", "/api/cart", {
+        userId: "user-1",
+        productId: product.id,
+        quantity: quantity,
+        selectedSize: selectedSize,
+        selectedColor: selectedColor,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/cart/user-1"] });
+      toast({
+        title: "Added to Cart",
+        description: `${product?.name} (x${quantity}) added to your cart.`,
+      });
+    },
+     onError: () => {
+       toast({
+        title: "Error",
+        description: "Failed to add to cart.",
+        variant: "destructive",
+      });
+    }
+  });
   
+  if (productLoading) return <div className="min-h-screen bg-background flex items-center justify-center">Loading...</div>;
   if (!product) return <NotFound />;
 
-  const shop = MOCK_SHOPS.find(s => s.id === product.shopId);
 
   const handleAddToCart = () => {
     if (!selectedSize || !selectedColor) {
@@ -31,10 +69,7 @@ export default function ProductPage() {
       return;
     }
 
-    toast({
-      title: "Added to Cart",
-      description: `${product.name} (x${quantity}) added to your cart.`,
-    });
+    addToCartMutation.mutate();
   };
 
   return (
@@ -76,7 +111,7 @@ export default function ProductPage() {
           <div className="space-y-8">
             <div>
               <h1 className="text-3xl md:text-5xl font-display font-bold mb-2">{product.name}</h1>
-              <p className="text-2xl font-mono text-primary">${product.price.toFixed(2)}</p>
+              <p className="text-2xl font-mono text-primary">${Number(product.price).toFixed(2)}</p>
             </div>
 
             <p className="text-muted-foreground leading-relaxed">
@@ -156,8 +191,9 @@ export default function ProductPage() {
                 size="lg" 
                 className="flex-1 rounded-full bg-primary text-black hover:bg-primary/90 h-14 text-base font-bold"
                 onClick={handleAddToCart}
+                disabled={addToCartMutation.isPending}
               >
-                Add to Cart - ${(product.price * quantity).toFixed(2)}
+                Add to Cart - ${(Number(product.price) * quantity).toFixed(2)}
               </Button>
               <Button size="icon" variant="outline" className="h-14 w-14 rounded-full border-white/10">
                 <Heart className="w-5 h-5" />
@@ -172,3 +208,4 @@ export default function ProductPage() {
     </div>
   );
 }
+

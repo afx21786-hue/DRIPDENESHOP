@@ -1,18 +1,23 @@
 import { useState } from "react";
 import Navbar from "@/components/layout/Navbar";
 import ShopCard from "@/components/ShopCard";
-import { MOCK_SHOPS } from "@/lib/mockData";
 import { Button } from "@/components/ui/button";
 import { Search, Filter, SlidersHorizontal } from "lucide-react";
 import { motion } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
+import { Shop } from "@shared/schema";
 
 export default function ShopDirectory() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
-  const categories = Array.from(new Set(MOCK_SHOPS.map(s => s.category)));
+  const { data: shops = [] } = useQuery<Shop[]>({ 
+    queryKey: ["/api/shops"]
+  });
 
-  const filteredShops = MOCK_SHOPS.filter(shop => {
+  const categories = Array.from(new Set(shops.map(s => s.category)));
+
+  const filteredShops = shops.filter(shop => {
     const matchesSearch = shop.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
                           shop.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory ? shop.category === selectedCategory : true;

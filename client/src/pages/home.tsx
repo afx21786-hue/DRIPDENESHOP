@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { MOCK_SHOPS } from "@/lib/mockData";
 import Navbar from "@/components/layout/Navbar";
 import ShopCard from "@/components/ShopCard";
 import { motion } from "framer-motion";
@@ -9,6 +8,8 @@ import { useShop } from "@/lib/shop-context";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import { Shop } from "@shared/schema";
 
 export default function Home() {
   const { searchTerm, setSearchTerm, selectedCategory, setSelectedCategory, selectedLocation, setSelectedLocation } = useShop();
@@ -16,11 +17,15 @@ export default function Home() {
   const [mounted, setMounted] = useState(false);
   const [_, setLocation] = useLocation();
 
+  const { data: shops = [], isLoading } = useQuery<Shop[]>({ 
+    queryKey: ["/api/shops"]
+  });
+
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const filteredShops = MOCK_SHOPS.filter(shop => {
+  const filteredShops = shops.filter(shop => {
     const matchesSearch = shop.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
                           shop.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory ? shop.category === selectedCategory : true;
