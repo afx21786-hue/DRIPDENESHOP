@@ -61,18 +61,31 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 px-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl font-bold text-center">Create an account</CardTitle>
-          <CardDescription className="text-center">
-            Join DripDen to discover amazing streetwear shops
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+    <div className="min-h-screen flex items-center justify-center bg-background px-4 relative overflow-hidden">
+      {/* Animated background gradient */}
+      <div className="fixed inset-0 -z-10">
+        <div className="absolute top-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse" />
+      </div>
+
+      <div className="w-full max-w-md relative z-10">
+        {/* Glassmorphism Card */}
+        <div className="glass-panel rounded-2xl border border-white/20 shadow-2xl p-8 space-y-6">
+          {/* Header */}
+          <div className="space-y-2 text-center">
+            <h1 className="text-4xl font-display font-black bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-secondary">
+              Join the Drip
+            </h1>
+            <p className="text-muted-foreground font-light">
+              Discover amazing streetwear shops in Kerala
+            </p>
+          </div>
+
+          {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email" className="text-foreground font-medium text-sm">Email</Label>
               <Input
                 id="email"
                 type="email"
@@ -82,10 +95,12 @@ export default function Signup() {
                 disabled={loading}
                 data-testid="input-email"
                 required
+                autoComplete="email"
+                className="bg-white/5 border-white/10 text-foreground placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-white/10 transition-all"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password" className="text-foreground font-medium text-sm">Password</Label>
               <Input
                 id="password"
                 type="password"
@@ -95,10 +110,12 @@ export default function Signup() {
                 disabled={loading}
                 data-testid="input-password"
                 required
+                autoComplete="new-password"
+                className="bg-white/5 border-white/10 text-foreground placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-white/10 transition-all"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirm Password</Label>
+              <Label htmlFor="confirmPassword" className="text-foreground font-medium text-sm">Confirm Password</Label>
               <Input
                 id="confirmPassword"
                 type="password"
@@ -108,11 +125,13 @@ export default function Signup() {
                 disabled={loading}
                 data-testid="input-confirm-password"
                 required
+                autoComplete="new-password"
+                className="bg-white/5 border-white/10 text-foreground placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-white/10 transition-all"
               />
             </div>
             <Button
               type="submit"
-              className="w-full"
+              className="w-full h-11 rounded-lg font-semibold text-base bg-gradient-to-r from-primary to-accent hover:shadow-lg hover:shadow-primary/50 transition-all duration-300"
               disabled={loading}
               data-testid="button-signup"
             >
@@ -120,24 +139,28 @@ export default function Signup() {
             </Button>
           </form>
 
-          <div className="relative my-4">
+          {/* Divider */}
+          <div className="relative">
             <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t" />
+              <span className="w-full border-t border-white/10" />
             </div>
             <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white px-2 text-muted-foreground">Or continue with</span>
+              <span className="bg-gradient-to-b from-background via-background to-background px-2 text-muted-foreground font-medium tracking-wider">
+                Or continue with
+              </span>
             </div>
           </div>
 
+          {/* Google Button */}
           <Button
             type="button"
             variant="outline"
-            className="w-full"
+            className="w-full h-11 rounded-lg border-white/20 bg-white/5 hover:bg-white/10 text-foreground font-medium transition-all"
             onClick={handleGoogleSignup}
             disabled={loading}
             data-testid="button-google-signup"
           >
-            <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24">
+            <svg className="mr-2 h-5 w-5" viewBox="0 0 24 24">
               <path
                 d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                 fill="#4285F4"
@@ -157,20 +180,24 @@ export default function Signup() {
             </svg>
             Google
           </Button>
-        </CardContent>
-        <CardFooter className="flex flex-col space-y-2">
-          <div className="text-sm text-center text-muted-foreground">
+
+          {/* Footer */}
+          <div className="text-sm text-center text-muted-foreground pt-2">
             Already have an account?{' '}
             <a
               href="/login"
-              className="text-primary hover:underline font-medium"
+              className="text-primary hover:text-accent font-semibold transition-colors duration-200"
               data-testid="link-login"
             >
               Sign in
             </a>
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+
+        {/* Decorative elements */}
+        <div className="absolute top-0 right-10 w-20 h-20 border border-primary/20 rounded-full blur-xl" />
+        <div className="absolute bottom-0 left-10 w-32 h-32 border border-secondary/20 rounded-full blur-xl" />
+      </div>
     </div>
   );
 }
