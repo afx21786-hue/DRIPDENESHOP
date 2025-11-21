@@ -1,13 +1,14 @@
 import { Link, useLocation } from "wouter";
-import { Search, Menu, SlidersHorizontal, MapPin } from "lucide-react";
+import { Search, Menu, SlidersHorizontal, MapPin, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import logo from "@assets/generated_images/modern_streetwear_logo_with_letter_d.png";
 import CartSidebar from "@/components/CartSidebar";
 import { useShop } from "@/lib/shop-context";
 import { MOCK_SHOPS } from "@/lib/mockData";
+import { useTheme } from "next-themes";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,6 +32,13 @@ export default function Navbar() {
     selectedLocation, setSelectedLocation 
   } = useShop();
   const [location] = useLocation();
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  // Avoid hydration mismatch
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const categories = Array.from(new Set(MOCK_SHOPS.map(s => s.category)));
   const showFilters = location === "/";
@@ -72,6 +80,18 @@ export default function Navbar() {
           <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary sm:hidden">
             <Search className="w-5 h-5" />
           </Button>
+          
+          {/* Theme Toggle */}
+          {mounted && (
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="text-muted-foreground hover:text-primary hidden sm:flex"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            >
+              {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </Button>
+          )}
           
           {/* Filters - Show near cart */}
           {showFilters && (
@@ -160,6 +180,22 @@ export default function Navbar() {
                   </a>
                 </Link>
                 <div className="h-px bg-white/10 my-2" />
+                
+                {/* Mobile Theme Toggle */}
+                {mounted && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-foreground">Theme</span>
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      className="text-muted-foreground hover:text-primary"
+                      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                    >
+                      {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+                    </Button>
+                  </div>
+                )}
+                
                 <Link href="/auth">
                   <a onClick={() => setIsMobileOpen(false)}>
                     <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
