@@ -1,4 +1,4 @@
-import { type Shop, type InsertShop, type Product, type InsertProduct, type CartItem, type InsertCartItem, shops, products, cartItems } from "@shared/schema";
+import { type Shop, type InsertShop, type Product, type InsertProduct, type CartItem, type InsertCartItem, type DbCartItem, shops, products, cartItems } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -8,7 +8,7 @@ export interface IStorage {
   getProducts(shopId?: number): Promise<Product[]>;
   getProduct(id: number): Promise<Product | undefined>;
   // Cart methods
-  getCartItems(userId: string): Promise<(CartItem & { product: Product })[]>;
+  getCartItems(userId: string): Promise<CartItem[]>;
   addToCart(item: InsertCartItem): Promise<CartItem>;
   removeFromCart(id: number): Promise<void>;
   clearCart(userId: string): Promise<void>;
@@ -38,14 +38,22 @@ export class DatabaseStorage implements IStorage {
     return product;
   }
 
-  async getCartItems(userId: string): Promise<(CartItem & { product: Product })[]> {
+  async getCartItems(userId: string): Promise<CartItem[]> {
     const items = await db.select().from(cartItems).where(eq(cartItems.userId, userId));
-    const result: (CartItem & { product: Product })[] = [];
+    const result: CartItem[] = [];
     
     for (const item of items) {
       const product = await this.getProduct(item.productId);
       if (product) {
-        result.push({ ...item, product });
+        // Merge product with cart item metadata, including cart item ID and product ID
+        result.push({
+          ...product,
+          cartItemId: item.id,
+          productId: item.productId,
+          quantity: item.quantity,
+          selectedSize: item.selectedSize,
+          selectedColor: item.selectedColor,
+        });
       }
     }
     return result;
@@ -53,7 +61,18 @@ export class DatabaseStorage implements IStorage {
 
   async addToCart(item: InsertCartItem): Promise<CartItem> {
     const [newItem] = await db.insert(cartItems).values(item).returning();
-    return newItem;
+    const product = await this.getProduct(newItem.productId);
+    if (!product) {
+      throw new Error("Product not found");
+    }
+    return {
+      ...product,
+      cartItemId: newItem.id,
+      productId: newItem.productId,
+      quantity: newItem.quantity,
+      selectedSize: newItem.selectedSize,
+      selectedColor: newItem.selectedColor,
+    };
   }
 
   async removeFromCart(id: number): Promise<void> {
@@ -81,8 +100,8 @@ export class DatabaseStorage implements IStorage {
         description: "Exclusive drops and futuristic footwear for the modern stepper.",
         address: "Kochi, Ernakulam",
         ownerId: "owner-1",
-        logoUrl: "/attached_assets/generated_images/neon_kicks_banner.png", // Placeholder, needs real path
-        bannerUrl: "/attached_assets/generated_images/neon_kicks_banner.png",
+        logoUrl: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=200&q=80",
+        bannerUrl: "https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=800&q=80",
         rating: "4.8",
         category: "Footwear",
         verified: true,
@@ -92,13 +111,34 @@ export class DatabaseStorage implements IStorage {
         description: "Minimalist streetwear designed for the void. Monochrome aesthetics.",
         address: "Technopark, Thiruvananthapuram",
         ownerId: "owner-2",
-        logoUrl: "/attached_assets/generated_images/void_apparel_logo.png",
-        bannerUrl: "/attached_assets/generated_images/void_apparel_banner.png",
+        logoUrl: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=200&q=80",
+        bannerUrl: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80",
         rating: "4.5",
         category: "Clothing",
         verified: false,
       },
-      // Add more shops...
+      {
+        name: "Urban Archive",
+        description: "Vintage and rare finds from the golden era of streetwear.",
+        address: "Kozhikode, Calicut",
+        ownerId: "owner-3",
+        logoUrl: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=200&q=80",
+        bannerUrl: "https://images.unsplash.com/photo-1511556820780-d912e42b4980?auto=format&fit=crop&w=800&q=80",
+        rating: "4.9",
+        category: "Vintage",
+        verified: true,
+      },
+      {
+        name: "Drip Lab",
+        description: "Experimental designs and limited edition collaborations.",
+        address: "Kottayam, Kerala",
+        ownerId: "owner-4",
+        logoUrl: "https://images.unsplash.com/photo-1618453292610-67a95c322f7f?auto=format&fit=crop&w=200&q=80",
+        bannerUrl: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=800&q=80",
+        rating: "4.7",
+        category: "Designer",
+        verified: true,
+      },
     ];
 
     // We insert shops first to get their IDs

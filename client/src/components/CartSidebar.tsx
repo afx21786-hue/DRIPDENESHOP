@@ -5,19 +5,17 @@ import { ShoppingBag, Trash2, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { CartItem, Product } from "@shared/schema";
+import { CartItem } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiCall } from "@/lib/api";
-
-type CartItemWithProduct = CartItem & { product: Product };
 
 export default function CartSidebar() {
   const [isOpen, setIsOpen] = useState(false);
   const queryClient = useQueryClient();
   const { currentUser } = useAuth();
   
-  const { data: cartItems = [] } = useQuery<CartItemWithProduct[]>({ 
+  const { data: cartItems = [] } = useQuery<CartItem[]>({ 
     queryKey: ["/api/cart"],
     queryFn: async () => {
       if (!currentUser) return [];
@@ -35,7 +33,7 @@ export default function CartSidebar() {
     }
   });
 
-  const subtotal = cartItems.reduce((acc, item) => acc + (Number(item.product.price) * item.quantity), 0);
+  const subtotal = cartItems.reduce((acc, item) => acc + (Number(item.price) * item.quantity), 0);
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -69,23 +67,23 @@ export default function CartSidebar() {
               </div>
             ) : (
               cartItems.map((item) => (
-                <div key={item.id} className="flex gap-4">
+                <div key={item.cartItemId} className="flex gap-4">
                   <div className="w-20 h-20 bg-white/5 rounded-lg overflow-hidden shrink-0 border border-white/5">
-                    <img src={item.product.images[0]} alt={item.product.name} className="w-full h-full object-cover" />
+                    <img src={item.images[0]} alt={item.name} className="w-full h-full object-cover" />
                   </div>
                   
                   <div className="flex-1 min-w-0 space-y-1">
-                    <h3 className="font-bold text-sm truncate">{item.product.name}</h3>
+                    <h3 className="font-bold text-sm truncate">{item.name}</h3>
                     <p className="text-xs text-muted-foreground">
                       {item.selectedSize} / {item.selectedColor}
                     </p>
                     <div className="flex justify-between items-center pt-1">
-                      <p className="font-mono text-primary text-sm">${Number(item.product.price).toFixed(2)}</p>
+                      <p className="font-mono text-primary text-sm">${Number(item.price).toFixed(2)}</p>
                       <div className="flex items-center gap-2">
                         <span className="text-xs text-muted-foreground">x{item.quantity}</span>
                         <button 
                           className="text-muted-foreground hover:text-destructive transition-colors"
-                          onClick={() => deleteMutation.mutate(item.id)}
+                          onClick={() => deleteMutation.mutate(item.cartItemId)}
                           disabled={deleteMutation.isPending}
                         >
                           <Trash2 className="w-3 h-3" />
