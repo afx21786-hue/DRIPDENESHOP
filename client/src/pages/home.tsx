@@ -8,11 +8,13 @@ import heroBgLight from "@assets/generated_images/high-fashion_bright_concrete_s
 import { useShop } from "@/lib/shop-context";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+import { useLocation } from "wouter";
 
 export default function Home() {
   const { searchTerm, setSearchTerm, selectedCategory, setSelectedCategory, selectedLocation, setSelectedLocation } = useShop();
   const { theme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [_, setLocation] = useLocation();
 
   useEffect(() => {
     setMounted(true);
@@ -77,11 +79,17 @@ export default function Home() {
             <Button 
               size="lg" 
               onClick={scrollToShops}
-              className={`h-12 px-8 text-base rounded-full transition-all duration-300 border-none ${isDark ? 'bg-white text-black hover:bg-primary hover:text-black' : 'bg-black text-white hover:bg-primary hover:text-black'}`}
+              variant="outline"
+              className="h-12 px-8 text-base rounded-full border-border/20 bg-background/5 hover:bg-background/10 hover:border-border/40 backdrop-blur-sm"
             >
               Explore Shops
             </Button>
-            <Button size="lg" variant="outline" className="h-12 px-8 text-base rounded-full border-border/20 bg-background/5 hover:bg-background/10 hover:border-border/40 backdrop-blur-sm">
+            <Button 
+              size="lg" 
+              variant="outline" 
+              onClick={() => setLocation('/auth')}
+              className="h-12 px-8 text-base rounded-full border-border/20 bg-background/5 hover:bg-background/10 hover:border-border/40 backdrop-blur-sm"
+            >
               Open Your Shop
             </Button>
           </motion.div>
