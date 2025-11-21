@@ -12,7 +12,7 @@ import { auth } from '../config/firebase';
 
 interface AuthContextType {
   currentUser: FirebaseUser | null;
-  signup: (email: string, password: string) => Promise<any>;
+  signup: (email: string, password: string, username: string) => Promise<any>;
   login: (email: string, password: string) => Promise<any>;
   loginWithGoogle: () => Promise<any>;
   logout: () => Promise<void>;
@@ -34,8 +34,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [currentUser, setCurrentUser] = useState<FirebaseUser | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const signup = (email: string, password: string) => {
-    return createUserWithEmailAndPassword(auth, email, password);
+  const signup = async (email: string, password: string, username: string) => {
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    
+    // Store user profile in backend
+    if (userCredential.user) {
+      const token = await userCredential.user.getIdToken();
+      await fetch('/api/users', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({ email, username }),
+      });
+    }
+    
+    return userCredential;
   };
 
   const login = (email: string, password: string) => {

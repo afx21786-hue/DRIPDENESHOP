@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 
 export default function Signup() {
   const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -18,8 +19,18 @@ export default function Signup() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!email || !password || !confirmPassword) {
+    if (!email || !username || !password || !confirmPassword) {
       toast.error('Please fill in all fields');
+      return;
+    }
+
+    if (username.length < 3) {
+      toast.error('Username must be at least 3 characters');
+      return;
+    }
+
+    if (!/^[a-zA-Z0-9_-]+$/.test(username)) {
+      toast.error('Username can only contain letters, numbers, underscores, and hyphens');
       return;
     }
 
@@ -35,7 +46,7 @@ export default function Signup() {
 
     try {
       setLoading(true);
-      await signup(email, password);
+      await signup(email, password, username);
       toast.success('Account created successfully!');
       setLocation('/');
     } catch (error: any) {
@@ -96,6 +107,21 @@ export default function Signup() {
                 data-testid="input-email"
                 required
                 autoComplete="email"
+                className="bg-white/5 border-white/10 text-foreground placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-white/10 transition-all"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="username" className="text-foreground font-medium text-sm">Username</Label>
+              <Input
+                id="username"
+                type="text"
+                placeholder="drip_master"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                disabled={loading}
+                data-testid="input-username"
+                required
+                autoComplete="username"
                 className="bg-white/5 border-white/10 text-foreground placeholder:text-muted-foreground/50 focus:border-primary/50 focus:bg-white/10 transition-all"
               />
             </div>

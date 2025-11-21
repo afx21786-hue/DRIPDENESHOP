@@ -2,6 +2,12 @@ import { pgTable, text, serial, integer, boolean, decimal, jsonb } from "drizzle
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
+export const users = pgTable("users", {
+  id: text("id").primaryKey(), // Firebase UID
+  email: text("email").notNull().unique(),
+  username: text("username").notNull().unique(),
+});
+
 export const shops = pgTable("shops", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
@@ -36,10 +42,13 @@ export const cartItems = pgTable("cart_items", {
   selectedColor: text("selected_color").notNull(),
 });
 
+export const insertUserSchema = createInsertSchema(users).omit({ id: true });
 export const insertShopSchema = createInsertSchema(shops);
 export const insertProductSchema = createInsertSchema(products);
 export const insertCartItemSchema = createInsertSchema(cartItems);
 
+export type User = typeof users.$inferSelect;
+export type InsertUser = z.infer<typeof insertUserSchema>;
 export type Shop = typeof shops.$inferSelect;
 export type InsertShop = z.infer<typeof insertShopSchema>;
 export type Product = typeof products.$inferSelect;
