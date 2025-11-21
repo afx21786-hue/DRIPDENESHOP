@@ -3,10 +3,17 @@ import { auth } from '../config/firebase';
 export async function apiCall(endpoint: string, options: RequestInit = {}) {
   const user = auth.currentUser;
   
-  const headers: HeadersInit = {
+  const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    ...options.headers,
   };
+
+  // Merge existing headers if provided
+  if (options.headers) {
+    const existingHeaders = new Headers(options.headers);
+    existingHeaders.forEach((value, key) => {
+      headers[key] = value;
+    });
+  }
 
   if (user) {
     const token = await user.getIdToken();
