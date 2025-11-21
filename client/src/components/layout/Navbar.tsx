@@ -63,16 +63,18 @@ export default function Navbar() {
         </Link>
 
         {/* Search Bar (Center) */}
-        <div className="flex-1 max-w-md relative hidden sm:block">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input 
-            type="text" 
-            placeholder="Search for shops, brands, or heat..." 
-            className="w-full bg-muted/50 border-border/50 pl-10 rounded-full focus-visible:ring-primary/50 transition-all hover:bg-muted/80 text-foreground placeholder:text-muted-foreground"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
+        {location !== "/auth" && (
+          <div className="flex-1 max-w-md relative hidden sm:block">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input 
+              type="text" 
+              placeholder="Search for shops, brands, or heat..." 
+              className="w-full bg-muted/50 border-border/50 pl-10 rounded-full focus-visible:ring-primary/50 transition-all hover:bg-muted/80 text-foreground placeholder:text-muted-foreground"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+        )}
 
         {/* Actions */}
         <div className="flex items-center gap-2 sm:gap-4 shrink-0">
