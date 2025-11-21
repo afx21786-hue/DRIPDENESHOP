@@ -48,7 +48,9 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/">
           <a className="flex items-center gap-2 group shrink-0">
-            {/* Logo removed as per request */}
+            <span className="font-display font-bold text-xl tracking-tighter text-foreground dark:bg-gradient-to-r dark:from-primary dark:to-accent dark:bg-clip-text dark:text-transparent">
+              DripDen
+            </span>
           </a>
         </Link>
 
