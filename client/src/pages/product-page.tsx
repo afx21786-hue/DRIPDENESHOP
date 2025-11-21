@@ -1,4 +1,4 @@
-import { useParams } from "wouter";
+import { useParams, useLocation } from "wouter";
 import Navbar from "@/components/layout/Navbar";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
@@ -8,7 +8,9 @@ import { useState } from "react";
 import NotFound from "@/pages/not-found";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Product, Shop } from "@shared/schema";
-import { apiRequest } from "@/lib/queryClient";
+import { apiCall } from "@/lib/api";
+import { useAuth } from "@/contexts/AuthContext";
+import { toast as sonnerToast } from "sonner";
 
 export default function ProductPage() {
   const { id } = useParams();
@@ -17,6 +19,8 @@ export default function ProductPage() {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
   const queryClient = useQueryClient();
+  const { currentUser } = useAuth();
+  const [, setLocation] = useLocation();
 
   const { data: product, isLoading: productLoading } = useQuery<Product>({
     queryKey: [`/api/products/${id}`],
@@ -31,28 +35,35 @@ export default function ProductPage() {
   const addToCartMutation = useMutation({
     mutationFn: async () => {
       if (!product) return;
-      await apiRequest("POST", "/api/cart", {
-        userId: "user-1",
-        productId: product.id,
-        quantity: quantity,
-        selectedSize: selectedSize,
-        selectedColor: selectedColor,
+      if (!currentUser) {
+        throw new Error("Please sign in to add items to cart");
+      }
+      await apiCall("/api/cart", {
+        method: "POST",
+        body: JSON.stringify({
+          productId: product.id,
+          quantity: quantity,
+          selectedSize: selectedSize,
+          selectedColor: selectedColor,
+        }),
       });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/cart/user-1"] });
-      toast({
-        title: "Added to Cart",
-        description: `${product?.name} (x${quantity}) added to your cart.`,
-      });
+      queryClient.invalidateQueries({ queryKey: ["/api/cart"] });
+      sonnerToast.success(`${product?.name} (x${quantity}) added to cart`);
     },
-     onError: () => {
-       toast({
-        title: "Error",
-        description: "Failed to add to cart.",
-        variant: "destructive",
-      });
-    }
+    onError: (error: Error) => {
+      if (error.message.includes("sign in")) {
+        sonnerToast.error("Please sign in to add items to cart", {
+          action: {
+            label: "Sign In",
+            onClick: () => setLocation("/login"),
+          },
+        });
+      } else {
+        sonnerToast.error("Failed to add to cart");
+      }
+    },
   });
   
   if (productLoading) return <div className="min-h-screen bg-background flex items-center justify-center">Loading...</div>;

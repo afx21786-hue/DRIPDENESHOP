@@ -7,23 +7,31 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { CartItem, Product } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
+import { useAuth } from "@/contexts/AuthContext";
+import { apiCall } from "@/lib/api";
 
 type CartItemWithProduct = CartItem & { product: Product };
 
 export default function CartSidebar() {
   const [isOpen, setIsOpen] = useState(false);
   const queryClient = useQueryClient();
+  const { currentUser } = useAuth();
   
   const { data: cartItems = [] } = useQuery<CartItemWithProduct[]>({ 
-    queryKey: ["/api/cart/user-1"]
+    queryKey: ["/api/cart"],
+    queryFn: async () => {
+      if (!currentUser) return [];
+      return await apiCall("/api/cart");
+    },
+    enabled: !!currentUser
   });
 
   const deleteMutation = useMutation({
     mutationFn: async (id: number) => {
-      await apiRequest("DELETE", `/api/cart/${id}`);
+      await apiCall(`/api/cart/${id}`, { method: "DELETE" });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/cart/user-1"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/cart"] });
     }
   });
 
@@ -48,7 +56,14 @@ export default function CartSidebar() {
 
         <ScrollArea className="flex-1 p-6">
           <div className="space-y-6">
-            {cartItems.length === 0 ? (
+            {!currentUser ? (
+              <div className="text-center text-muted-foreground py-10 space-y-4">
+                <p>Sign in to add items to your cart</p>
+                <Link href="/login">
+                  <Button onClick={() => setIsOpen(false)}>Sign In</Button>
+                </Link>
+              </div>
+            ) : cartItems.length === 0 ? (
               <div className="text-center text-muted-foreground py-10">
                 Your cart is empty.
               </div>

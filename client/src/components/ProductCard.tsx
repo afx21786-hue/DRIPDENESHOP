@@ -1,44 +1,54 @@
 import { Product } from "@shared/schema";
 import { motion } from "framer-motion";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
+import { apiCall } from "@/lib/api";
+import { useAuth } from "@/contexts/AuthContext";
+import { toast as sonnerToast } from "sonner";
 
 interface ProductCardProps {
   product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { currentUser } = useAuth();
+  const [, setLocation] = useLocation();
 
   const addToCartMutation = useMutation({
     mutationFn: async () => {
-      await apiRequest("POST", "/api/cart", {
-        userId: "user-1", // Hardcoded for now
-        productId: product.id,
-        quantity: 1,
-        selectedSize: product.sizes[0] || "M", // Default to first size
-        selectedColor: product.colors[0] || "Black", // Default to first color
+      if (!currentUser) {
+        throw new Error("Please sign in to add items to cart");
+      }
+      await apiCall("/api/cart", {
+        method: "POST",
+        body: JSON.stringify({
+          productId: product.id,
+          quantity: 1,
+          selectedSize: product.sizes[0] || "M",
+          selectedColor: product.colors[0] || "Black",
+        }),
       });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/cart/user-1"] });
-      toast({
-        title: "Added to Cart",
-        description: `${product.name} has been added to your cart.`,
-      });
+      queryClient.invalidateQueries({ queryKey: ["/api/cart"] });
+      sonnerToast.success(`${product.name} added to cart`);
     },
-    onError: () => {
-       toast({
-        title: "Error",
-        description: "Failed to add to cart.",
-        variant: "destructive",
-      });
-    }
+    onError: (error: Error) => {
+      if (error.message.includes("sign in")) {
+        sonnerToast.error("Please sign in to add items to cart", {
+          action: {
+            label: "Sign In",
+            onClick: () => setLocation("/login"),
+          },
+        });
+      } else {
+        sonnerToast.error("Failed to add to cart");
+      }
+    },
   });
 
   const handleAddToCart = (e: React.MouseEvent) => {
