@@ -4,7 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import ShopCard from "@/components/ShopCard";
 import { motion } from "framer-motion";
 import heroBgDark from "@assets/generated_images/neon_underground_streetwear_shop_dark.png";
-import heroBgLight from "@assets/generated_images/modern_minimalist_sneaker_store_interior_light.png";
+import heroBgLight from "@assets/generated_images/white_streetwear_and_sneakers_display_hero_background.png";
 import { useShop } from "@/lib/shop-context";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
