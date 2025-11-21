@@ -15,7 +15,7 @@ export default function ShopCard({ shop }: ShopCardProps) {
         className="group relative w-full cursor-pointer"
       >
         {/* Card Base */}
-        <div className="relative overflow-hidden rounded-xl bg-card border border-white/5 shadow-lg transition-all duration-300 group-hover:shadow-primary/20 group-hover:border-primary/50">
+        <div className="relative overflow-hidden rounded-xl bg-card border border-border shadow-none dark:shadow-lg transition-all duration-300 group-hover:shadow-primary/20 group-hover:border-primary/50">
           
           {/* Banner Image */}
           <div className="h-32 w-full overflow-hidden">
@@ -66,7 +66,7 @@ export default function ShopCard({ shop }: ShopCardProps) {
                   <MapPin className="w-3 h-3" />
                   <span className="truncate max-w-[120px]">{shop.address}</span>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-white/5 text-white/60 border border-white/5">
+                <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border">
                   {shop.category}
                 </span>
               </div>
