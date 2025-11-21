@@ -27,21 +27,21 @@ export default function Auth() {
             </p>
           </div>
 
-          <div className="bg-card border border-white/10 p-6 rounded-2xl space-y-6 backdrop-blur-sm">
+          <div className="bg-card border border-border p-6 rounded-2xl space-y-6 shadow-sm">
             <div className="space-y-4">
               {mode === "signup" && (
                 <div className="space-y-2">
                   <Label>Username</Label>
-                  <Input type="text" placeholder="drip_god" className="bg-white/5 border-white/10" />
+                  <Input type="text" placeholder="drip_god" className="bg-muted/50 border-border" />
                 </div>
               )}
               <div className="space-y-2">
                 <Label>Email</Label>
-                <Input type="email" placeholder="drip@example.com" className="bg-white/5 border-white/10" />
+                <Input type="email" placeholder="drip@example.com" className="bg-muted/50 border-border" />
               </div>
               <div className="space-y-2">
                 <Label>Password</Label>
-                <Input type="password" placeholder="••••••••" className="bg-white/5 border-white/10" />
+                <Input type="password" placeholder="••••••••" className="bg-muted/50 border-border" />
               </div>
             </div>
 
@@ -51,14 +51,14 @@ export default function Auth() {
 
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-white/10" />
+                <span className="w-full border-t border-border" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
                 <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
               </div>
             </div>
 
-            <Button variant="outline" className="w-full border-white/10 hover:bg-white/5">
+            <Button variant="outline" className="w-full border-border hover:bg-muted">
               Google
             </Button>
           </div>
