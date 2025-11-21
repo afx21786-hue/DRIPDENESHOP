@@ -40,6 +40,7 @@ export default function Navbar() {
   }, []);
 
   const categories = Array.from(new Set(MOCK_SHOPS.map(s => s.category)));
+  const specificLocations = Array.from(new Set(MOCK_SHOPS.map(s => s.address.split(',')[0].trim())));
   const showFilters = location === "/";
 
   return (
@@ -98,14 +99,28 @@ export default function Navbar() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56 bg-card border-white/10 backdrop-blur-xl max-h-[300px] overflow-y-auto">
-                  <DropdownMenuLabel>Filter by District</DropdownMenuLabel>
+                  <DropdownMenuLabel>Filter by Location</DropdownMenuLabel>
                   <DropdownMenuSeparator className="bg-white/10" />
                   <DropdownMenuCheckboxItem 
                     checked={selectedLocation === null}
                     onCheckedChange={() => setSelectedLocation(null)}
                   >
-                    All Kerala
+                    All Locations
                   </DropdownMenuCheckboxItem>
+                  
+                  <DropdownMenuLabel className="text-xs text-muted-foreground mt-2">Cities / Places</DropdownMenuLabel>
+                  {specificLocations.map(loc => (
+                    <DropdownMenuCheckboxItem
+                      key={loc}
+                      checked={selectedLocation === loc}
+                      onCheckedChange={() => setSelectedLocation(loc === selectedLocation ? null : loc)}
+                    >
+                      {loc}
+                    </DropdownMenuCheckboxItem>
+                  ))}
+
+                  <DropdownMenuSeparator className="bg-white/10 my-2" />
+                  <DropdownMenuLabel className="text-xs text-muted-foreground">Districts</DropdownMenuLabel>
                   {KERALA_DISTRICTS.map(district => (
                     <DropdownMenuCheckboxItem
                       key={district}
