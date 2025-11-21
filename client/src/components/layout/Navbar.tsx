@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Search, Menu, SlidersHorizontal, MapPin, Sun, Moon, X } from "lucide-react";
+import { Search, Menu, SlidersHorizontal, MapPin, Sun, Moon, X, LogOut, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -12,6 +12,16 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
 import { Shop } from "@shared/schema";
+import { useAuth } from "@/contexts/AuthContext";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { toast } from "sonner";
 
 const KERALA_DISTRICTS = [
   "Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", 
@@ -26,9 +36,20 @@ export default function Navbar() {
     selectedCategory, setSelectedCategory,
     selectedLocation, setSelectedLocation 
   } = useShop();
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const { currentUser, logout } = useAuth();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      toast.success('Logged out successfully');
+      setLocation('/');
+    } catch (error) {
+      toast.error('Failed to logout');
+    }
+  };
 
   const { data: shops = [] } = useQuery<Shop[]>({ 
     queryKey: ["/api/shops"]
@@ -191,11 +212,36 @@ export default function Navbar() {
 
           <CartSidebar />
 
-          <Link href="/auth">
-            <Button variant="outline" size="sm" className="hidden sm:flex border-white/10 hover:bg-white/5 hover:text-primary">
-              Sign In
-            </Button>
-          </Link>
+          {currentUser ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="hidden sm:flex text-muted-foreground hover:text-primary">
+                  <User className="w-5 h-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>
+                  <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-medium">Account</p>
+                    <p className="text-xs text-muted-foreground truncate">
+                      {currentUser.email}
+                    </p>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout} data-testid="button-logout">
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Log out</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link href="/login">
+              <Button variant="outline" size="sm" className="hidden sm:flex border-white/10 hover:bg-white/5 hover:text-primary" data-testid="button-signin">
+                Sign In
+              </Button>
+            </Link>
+          )}
 
           {/* Mobile Menu */}
           <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
@@ -231,13 +277,33 @@ export default function Navbar() {
                   </div>
                 )}
                 
-                <Link href="/auth">
-                  <a onClick={() => setIsMobileOpen(false)}>
-                    <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-                      Join the Den
+                {currentUser ? (
+                  <>
+                    <div className="flex flex-col gap-2">
+                      <span className="text-sm text-muted-foreground">Signed in as</span>
+                      <span className="text-sm font-medium truncate">{currentUser.email}</span>
+                    </div>
+                    <Button 
+                      variant="outline" 
+                      className="w-full" 
+                      onClick={() => {
+                        handleLogout();
+                        setIsMobileOpen(false);
+                      }}
+                    >
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Log out
                     </Button>
-                  </a>
-                </Link>
+                  </>
+                ) : (
+                  <Link href="/login">
+                    <a onClick={() => setIsMobileOpen(false)}>
+                      <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+                        Sign In
+                      </Button>
+                    </a>
+                  </Link>
+                )}
               </div>
             </SheetContent>
           </Sheet>

@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertCartItemSchema } from "@shared/schema";
+import { authMiddleware, optionalAuth, type AuthRequest } from "./middleware/auth";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Seed data on startup
@@ -38,13 +39,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json(product);
   });
 
-  app.get("/api/cart/:userId", async (req, res) => {
-    const cartItems = await storage.getCartItems(req.params.userId);
+  app.get("/api/cart", authMiddleware, async (req: AuthRequest, res) => {
+    const userId = req.uid!;
+    const cartItems = await storage.getCartItems(userId);
     res.json(cartItems);
   });
 
-  app.post("/api/cart", async (req, res) => {
-    const result = insertCartItemSchema.safeParse(req.body);
+  app.post("/api/cart", authMiddleware, async (req: AuthRequest, res) => {
+    const userId = req.uid!;
+    const result = insertCartItemSchema.safeParse({ ...req.body, userId });
     if (!result.success) {
       return res.status(400).json({ message: "Invalid cart item", errors: result.error });
     }
@@ -53,7 +56,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json(newItem);
   });
 
-  app.delete("/api/cart/:id", async (req, res) => {
+  app.delete("/api/cart/:id", authMiddleware, async (req: AuthRequest, res) => {
     const id = parseInt(req.params.id);
     if (isNaN(id)) return res.status(400).json({ message: "Invalid ID" });
     
@@ -61,8 +64,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.status(204).end();
   });
 
-  app.delete("/api/cart/user/:userId", async (req, res) => {
-    await storage.clearCart(req.params.userId);
+  app.delete("/api/cart", authMiddleware, async (req: AuthRequest, res) => {
+    const userId = req.uid!;
+    await storage.clearCart(userId);
     res.status(204).end();
   });
 
